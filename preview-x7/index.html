@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ai automation (অটো পোস্ট) কোর্স | Pagepilot Maruf</title>
+<meta name="description" content="১৯৯ টাকায় এক কমান্ডে স্ক্রিপ্ট, থাম্বনেইল, ভয়েস, ভিডিও আর অটো পোস্ট। এআই এজেন্ট দিয়ে কনটেন্ট অটোমেশন হাতে-কলমে শিখুন, পুরো কোর্স বাংলায়।">
+<meta property="og:title" content="Ai automation (অটো পোস্ট) কোর্স">
+<meta property="og:description" content="এক কমান্ডে পুরো ভিডিও: স্ক্রিপ্ট, থাম্বনেইল, ভয়েস, ভিডিও আর অটো পোস্ট। পুরো কোর্স বাংলায়।">
+<meta property="og:image" content="https://pagepilotmaruf.github.io/Ai-automation-course/assets/poster.jpg">
+<meta property="og:url" content="https://pagepilotmaruf.github.io/Ai-automation-course/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f2e">
+<link rel="icon" href="../assets/maruf.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b0f2e; --navy2:#141a46; --purple:#3a1d6e; --panel:rgba(20,26,70,.72);
+  --yellow:#ffd21f; --cyan:#3fe0ff; --green:#25d366; --red:#ff4d5e; --white:#fff; --muted:#c6c9e6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--white);
+  background:linear-gradient(170deg,var(--navy) 0%,#151a4d 45%,var(--purple) 100%) fixed;
+  min-height:100vh;overflow-x:hidden;line-height:1.55;padding-bottom:84px;
+}
+/* grid + drifting glows like the promo reel */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+.g1{background:#7b3cff;top:-80px;left:-120px;animation:drift1 18s ease-in-out infinite alternate}
+.g2{background:#00c6ff;bottom:-120px;right:-140px;opacity:.3;animation:drift2 22s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(160px,260px)}}
+@keyframes drift2{to{transform:translate(-180px,-300px)}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px}
+.y{color:var(--yellow)} .c{color:var(--cyan)}
+
+/* brand strip */
+.brand{display:flex;align-items:center;gap:10px;padding:16px 0 6px}
+.brand img{width:44px;height:44px;border-radius:50%;border:3px solid var(--yellow);object-fit:cover}
+.brand span{font-weight:700;font-size:18px;background:rgba(0,0,0,.35);padding:4px 14px;border-radius:999px;border:1px solid rgba(255,210,31,.5)}
+
+/* hero */
+.hero{text-align:center;padding:22px 0 10px}
+.chip{display:inline-block;background:var(--yellow);color:#111;font-weight:700;font-size:15px;padding:5px 16px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(34px,9.5vw,50px);line-height:1.18;font-weight:700;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.lead{font-size:19px;color:var(--muted);margin:14px auto 0;max-width:30em}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 4px}
+.pill{background:var(--panel);border:1px solid rgba(255,255,255,.14);padding:6px 13px;border-radius:12px;font-weight:600;font-size:16px;opacity:0;transform:translateY(14px) scale(.9);animation:pop .55s cubic-bezier(.34,1.56,.64,1) forwards}
+.pill b{color:var(--green);margin-left:4px}
+@keyframes pop{to{opacity:1;transform:none}}
+
+/* buttons */
+.btns{display:flex;flex-direction:column;gap:12px;margin:24px 0 8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:700;font-size:20px;text-decoration:none;padding:15px 18px;border-radius:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:26px;height:26px;flex:none}
+.wa{background:var(--green);color:#06260f;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+.fb{background:transparent;color:var(--white);border:2px solid var(--yellow)}
+.price{font-size:17px;color:var(--muted);text-align:center}
+.price b{color:var(--yellow)}
+
+/* sections */
+section{margin:46px 0}
+h2{font-size:clamp(26px,7vw,34px);line-height:1.25;text-align:center;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;backdrop-filter:blur(6px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* video */
+.video{position:relative;border-radius:22px;overflow:hidden;border:3px solid rgba(255,210,31,.6);max-width:340px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.45);aspect-ratio:9/16;background:#000}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+
+/* command demo */
+.cmd{font-size:16px;background:#0a0d26;border-radius:14px;padding:14px;border:1px solid rgba(63,224,255,.35)}
+.cmd .top{display:flex;gap:6px;margin-bottom:10px}
+.cmd .top i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.cmd .top i:nth-child(2){background:#febc2e}.cmd .top i:nth-child(3){background:#28c840}
+.typed{min-height:3.2em;color:#e9e6ff}
+.typed::after{content:"▍";color:var(--cyan);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.res{display:flex;align-items:center;gap:8px;background:#fff;color:#151a46;font-weight:700;font-size:17px;padding:11px 12px;border-radius:12px;opacity:0;transform:scale(.7)}
+.res.on{animation:pop .5s cubic-bezier(.34,1.56,.64,1) forwards}
+.res .ic{font-size:20px}
+.res .tk{margin-left:auto;background:var(--green);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:14px}
+.res.wide{grid-column:1/-1}
+
+/* lists */
+.ticks{list-style:none;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.ticks li::before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:#111;font-weight:700;display:grid;place-items:center;margin-top:1px}
+
+/* problem */
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.app{background:rgba(255,77,94,.13);border:1px dashed var(--red);border-radius:12px;padding:10px 4px;text-align:center;font-size:14px;font-weight:600;position:relative}
+.app::after{content:"✕";position:absolute;top:-9px;right:-6px;background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;display:grid;place-items:center}
+.app .ic{font-size:22px;display:block}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:var(--panel);border-radius:16px;padding:14px 6px;border:1px solid rgba(255,255,255,.12)}
+.stat b{display:block;font-size:32px;color:var(--yellow);line-height:1.1}
+.stat span{font-size:15px;color:var(--muted)}
+
+/* modules */
+.level{font-weight:700;color:var(--cyan);font-size:16px;margin:18px 0 8px;letter-spacing:.3px}
+details{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:14px;margin-bottom:8px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:13px 44px 13px 14px;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--yellow)}
+details[open] summary::after{content:"−"}
+summary small{display:block;color:var(--muted);font-weight:400;font-size:14px}
+details ul{list-style:none;padding:0 14px 14px;display:grid;gap:7px}
+details li{font-size:16px;color:#e8e9fb;padding-left:16px;position:relative}
+details li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+
+/* bonus */
+.bonus{border:2px solid var(--yellow);background:linear-gradient(160deg,rgba(255,210,31,.14),rgba(20,26,70,.8));position:relative;padding-top:30px}
+.bonus .tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--yellow);color:#111;font-weight:700;padding:4px 18px;border-radius:999px;font-size:16px;white-space:nowrap}
+.bgrid{display:grid;gap:12px}
+.bitem{display:flex;gap:12px;align-items:flex-start}
+.bitem .ic{font-size:30px;line-height:1;flex:none;width:50px;height:50px;border-radius:14px;background:rgba(0,0,0,.3);display:grid;place-items:center}
+.bitem h3{font-size:19px;line-height:1.3}
+.bitem p{font-size:16px;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:flex;gap:14px;align-items:center}
+.step::before{counter-increment:s;content:counter(s,bengali);flex:none;width:44px;height:44px;border-radius:50%;background:var(--yellow);color:#111;font-weight:700;font-size:22px;display:grid;place-items:center}
+.step p{font-size:18px}
+
+/* faq */
+.faq details summary{font-size:17px}
+.faq details p{padding:0 14px 14px;color:#e8e9fb;font-size:16px}
+
+footer{text-align:center;color:var(--muted);font-size:15px;padding:24px 0 10px}
+footer .brand{justify-content:center}
+
+/* sticky bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(11,15,46,0),rgba(11,15,46,.95) 35%);transform:translateY(110%);transition:transform .35s}
+.sticky.show{transform:none}
+.sticky .btn{max-width:560px;margin:0 auto;font-size:19px;padding:13px}
+/* mobile-first selling point */
+.mob{display:inline-block;margin-top:14px;background:rgba(37,211,102,.15);border:1px solid var(--green);color:#b9ffd2;font-weight:700;font-size:18px;padding:7px 14px;border-radius:12px}
+.price b{font-size:22px}
+.pricecard{text-align:center;border:2px solid var(--yellow);background:linear-gradient(160deg,rgba(255,210,31,.16),rgba(20,26,70,.85))}
+.pricecard .amt{font-size:clamp(52px,15vw,72px);font-weight:700;color:var(--yellow);line-height:1.1;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pricecard p{font-size:18px;color:var(--muted)}
+/* counts */
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.cnt{background:var(--panel);border-radius:16px;padding:14px 4px;border:1px solid rgba(255,255,255,.12)}
+.cnt b{display:block;font-size:34px;color:var(--yellow);line-height:1.1}
+.cnt span{font-size:15px;color:var(--muted);line-height:1.3;display:block}
+/* carousel */
+.swipe{text-align:center;color:var(--cyan);font-weight:600;font-size:17px;margin:-8px 0 12px}
+.slides{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 7% 10px;margin:0 -18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 86%;scroll-snap-align:center;background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px 14px;text-align:center}
+.slide h3{font-size:23px;line-height:1.3;margin:16px 0 6px;color:var(--yellow)}
+.slide>p{font-size:17px;color:#e8e9fb}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.arr{font-family:inherit;width:44px;height:44px;border-radius:50%;border:2px solid var(--yellow);background:transparent;color:var(--yellow);font-size:28px;line-height:1;cursor:pointer}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:220px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.dots i.on{background:var(--yellow);width:22px;border-radius:6px}
+.note{text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+/* phone mock */
+.phone{width:min(260px,100%);height:440px;margin:0 auto;border-radius:30px;border:8px solid #05071a;background:#f4f5ff;color:#151a46;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.45);text-align:left;position:relative}
+.phone .bar{background:#141a46;color:#fff;font-weight:700;font-size:16px;padding:12px 12px 10px;display:flex;align-items:center;gap:6px}
+.phone .bar small{margin-left:auto;background:var(--yellow);color:#111;font-size:12px;padding:1px 8px;border-radius:999px}
+.phone .bar.grp{background:#075e54}
+.pbody{padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}
+.phone.dark{background:linear-gradient(170deg,#0b0f2e,#3a1d6e);color:#fff}
+.center{align-items:stretch;text-align:center;padding:26px 18px}
+/* entrance anim for items, replayed on active slide */
+.a1,.a2,.a3,.a4,.a5,.a6,.a7,.a8{opacity:0;transform:translateY(12px)}
+.slide.act .a1,.slide.act .a2,.slide.act .a3,.slide.act .a4,.slide.act .a5,.slide.act .a6,.slide.act .a7,.slide.act .a8{animation:up .5s cubic-bezier(.34,1.56,.64,1) forwards}
+.slide.act .a2{animation-delay:.35s}.slide.act .a3{animation-delay:.7s}.slide.act .a4{animation-delay:1.05s}.slide.act .a5{animation-delay:1.4s}.slide.act .a6{animation-delay:1.75s}.slide.act .a7{animation-delay:2.1s}.slide.act .a8{animation-delay:2.45s}
+@keyframes up{to{opacity:1;transform:none}}
+/* 1 command box */
+.search{background:#fff;border:2px solid #3f6bff;border-radius:12px;padding:7px 10px;font-weight:600;min-height:38px}
+.tw::after{content:"▍";color:#3f6bff;animation:blink 1s steps(1) infinite}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips i{font-style:normal;font-size:12px;font-weight:600;background:#e2e5ff;padding:2px 9px;border-radius:999px}
+.chips i.on{background:#141a46;color:#fff}
+.cmdc{background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 2px 6px rgba(20,26,70,.1);position:relative}
+.cmdc small{color:#3f6bff;font-weight:700;font-size:12px}
+.cmdc p{font-size:13px;margin:2px 52px 0 0}
+.cmdc button{position:absolute;right:8px;bottom:8px;font-family:inherit;font-weight:700;font-size:12px;border:0;border-radius:8px;background:#ffd21f;color:#111;padding:4px 9px}
+.slide.act .copy{animation:cp 2.6s 2.2s forwards}
+@keyframes cp{0%{background:#ffd21f}15%,100%{background:#25d366;color:#fff}}
+/* 2 problems */
+.qa{background:#fff;border-radius:12px;padding:9px 10px;box-shadow:0 2px 6px rgba(20,26,70,.08)}
+.qa b{font-size:14px;display:block}
+.qa b::before{content:"＋ ";color:#3f6bff}
+.qa.open{border:2px solid #25d366}
+.qa.open b::before{content:"− "}
+.qa ol{margin:6px 0 0 18px;font-size:13px;color:#2b3270}
+/* 3 planner */
+.day{background:#fff;border-radius:12px;padding:7px 10px;display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;box-shadow:0 2px 6px rgba(20,26,70,.08)}
+.day b{color:#3f6bff;font-size:14px}
+.day p{grid-column:1/-1;font-size:13px}
+.fmt{justify-self:start;font-size:11px;font-weight:700;background:#ffe6ea;color:#c0283a;padding:1px 8px;border-radius:999px}
+.fmt.f2{background:#e3f8ec;color:#167a3e}.fmt.f3{background:#efe6ff;color:#5b2bb0}
+/* 4 login */
+.lock{font-size:40px}
+.center h4{font-size:20px;margin-bottom:10px}
+.center label{font-size:13px;color:#c6c9e6;text-align:left;margin-top:4px}
+.inp{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px;text-align:left;font-weight:600}
+.inp.dots{display:flex;gap:10px;justify-content:center;min-height:38px;align-items:center}
+.inp.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+.slide.act .inp.dots i{animation:fill .2s forwards}
+.slide.act .inp.dots i:nth-child(2){animation-delay:.3s}.slide.act .inp.dots i:nth-child(3){animation-delay:.6s}.slide.act .inp.dots i:nth-child(4){animation-delay:.9s}.slide.act .inp.dots i:nth-child(5){animation-delay:1.2s}.slide.act .inp.dots i:nth-child(6){animation-delay:1.5s}
+@keyframes fill{to{background:#ffd21f}}
+.go{margin-top:12px;background:#ffd21f;color:#111;font-weight:700;border-radius:12px;padding:9px;font-size:16px}
+.ok{margin-top:12px;font-weight:700;font-size:18px;color:#25d366;opacity:0}
+.slide.act .ok{animation:up .5s 2.1s forwards}
+/* 5 chat */
+.chat{background:#ece5dd;height:calc(100% - 44px);gap:7px}
+.msg{max-width:84%;padding:7px 10px;border-radius:12px;font-size:13.5px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.msg.me{align-self:flex-end;background:#dcf8c6;border-top-right-radius:3px}
+.msg.bot{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa0c8;animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.left{margin-top:auto;text-align:center;font-size:12px;font-weight:700;color:#4a507e;background:rgba(255,255,255,.7);border-radius:999px;padding:3px}
+/* 6 roadmap */
+.ring{position:relative;width:110px;height:110px;margin:2px auto 4px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.4}
+.ring .trk{stroke:#dfe2fb}
+.ring .prg{stroke:#25d366;stroke-linecap:round;stroke-dasharray:0 100}
+.slide.act .ring .prg{animation:ring 1.6s .3s ease-out forwards}
+@keyframes ring{to{stroke-dasharray:23 100}}
+.ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;font-size:20px;line-height:1.1}
+.ring small{font-size:11px;color:#6a70a0;font-weight:600}
+.task{display:flex;gap:8px;align-items:center;background:#fff;border-radius:10px;padding:7px 9px;font-size:13px;font-weight:600}
+.task i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid #b8bde6;font-style:normal;font-size:12px;display:grid;place-items:center;color:transparent}
+.task.done i{background:#25d366;border-color:#25d366;color:#fff}
+.slide.act .task.tick i{animation:tk .3s 2.1s forwards}
+@keyframes tk{to{background:#25d366;border-color:#25d366;color:#fff}}
+/* 7 leaderboard */
+.lb{display:grid;grid-template-columns:78px 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:10px;padding:9px;font-weight:700;font-size:13.5px}
+.lb div{height:10px;background:#e2e5ff;border-radius:6px;overflow:hidden}
+.lb div i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3f6bff,#7b3cff);border-radius:6px}
+.slide.act .lb div i{animation:bar 1.2s .3s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes bar{to{width:var(--w)}}
+.lb b{font-size:12px;color:#3f6bff}
+.lb.me{border:2px dashed #ffb800}
+/* 8 kits */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tl{background:#fff;border-radius:12px;padding:9px 6px;text-align:center;font-size:22px;box-shadow:0 2px 6px rgba(20,26,70,.08)}
+.tl span{display:block;font-size:12.5px;font-weight:700;line-height:1.3;margin-top:2px}
+/* 9 skills */
+.sk{background:#fff;border-left:4px solid #25d366;border-radius:8px;padding:6px 10px;font-weight:700;font-size:14px}
+/* 10 tools */
+.tool{background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 2px 6px rgba(20,26,70,.08)}
+.tool b{display:block;font-size:14px}.tool span{font-size:12.5px;color:#4a507e}
+/* 11 lessons */
+.player{background:#0b0f2e;border-radius:12px;overflow:hidden}
+.scr{height:130px;padding:12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,#1b2160,#3a1d6e)}
+.st{color:#fff;font-weight:700;font-size:14px;background:rgba(255,255,255,.12);border-radius:8px;padding:4px 8px;opacity:0}
+.slide.act .st{animation:up .4s forwards}.slide.act .s2{animation-delay:.9s}.slide.act .s3{animation-delay:1.8s}
+.pb{height:5px;background:#2a2f63}
+.pb i{display:block;height:100%;width:0;background:#ff4d5e}
+.slide.act .pb i{animation:pbw 4s linear forwards}
+@keyframes pbw{to{width:100%}}
+.pdf{background:#fff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;box-shadow:0 2px 6px rgba(20,26,70,.08)}
+.list{background:#141a46;color:#fff;border-radius:10px;padding:8px 10px;font-weight:700;text-align:center}
+.list small{color:#ffd21f;font-weight:600}
+/* 12 certificate */
+.cert{max-width:300px;margin:60px auto;background:#fffaf0;border-radius:6px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.45);color:#1d2240;transform:rotate(-2deg)}
+.slide.act .cert{animation:certin .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes certin{from{transform:scale(.8) rotate(-8deg);opacity:0}}
+.cin{border:3px double #b8902e;padding:14px 10px 10px;text-align:center;font-family:Georgia,serif;display:flex;flex-direction:column;gap:3px}
+.ct{letter-spacing:4px;font-weight:700;font-size:15px;color:#b8902e}
+.cs{font-size:15px;font-style:italic}
+.cin small{font-size:11px}
+.cn{font-size:24px;font-style:italic;color:#141a46;border-bottom:1px solid #b8902e;margin:4px 20px 2px}
+.cf{display:flex;justify-content:space-between;align-items:flex-end;font-size:10px;margin-top:8px;padding:0 6px}
+.cf span{display:flex;flex-direction:column;align-items:center;border-top:1px solid #999;padding-top:2px;min-width:70px}
+.cf svg{width:80px;height:22px;margin-bottom:-2px}
+.sig{fill:none;stroke:#1d2a8a;stroke-width:2;stroke-dasharray:200;stroke-dashoffset:200}
+.slide.act .sig{animation:sig 1.4s .6s forwards}
+@keyframes sig{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.a1,.a2,.a3,.a4,.a5,.a6,.a7,.a8,.st,.ok{opacity:1;transform:none}.sig{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pill,.res,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main>
+
+  <div class="brand"><img src="../assets/maruf.webp" alt="Pagepilot Maruf"><span>Pagepilot Maruf</span></div>
+
+  <!-- HERO: result first -->
+  <header class="hero">
+    <div class="chip">Ai automation (অটো পোস্ট) কোর্স</div>
+    <h1><span class="y">এক কমান্ডে</span><br>পুরো ভিডিও তৈরি,<br>অটো পোস্টও</h1>
+    <p class="lead">এআই এজেন্টকে একটা কমান্ড দিন। স্ক্রিপ্ট, থাম্বনেইল, ভয়েস, ভিডিও বানিয়ে সব প্ল্যাটফর্মে শিডিউল হয়ে যাবে। হাতে-কলমে শিখুন, পুরো কোর্স বাংলায়।</p>
+    <div class="pills">
+      <span class="pill" style="animation-delay:.2s">স্ক্রিপ্ট<b>✓</b></span>
+      <span class="pill" style="animation-delay:.35s">থাম্বনেইল<b>✓</b></span>
+      <span class="pill" style="animation-delay:.5s">ভয়েস<b>✓</b></span>
+      <span class="pill" style="animation-delay:.65s">ভিডিও<b>✓</b></span>
+      <span class="pill" style="animation-delay:.8s">অটো পোস্ট<b>✓</b></span>
+    </div>
+    <div class="mob">📱 কম্পিউটার লাগবে না, মোবাইল দিয়েই হবে</div>
+    <div class="btns" id="cta-top">
+      <a class="btn wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>হোয়াটসঅ্যাপে মেসেজ দিন</a>
+      <a class="btn fb js-fb" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.2v3.1l3-1.6c1.2.3 2.5.5 3.8.5 5.6 0 10-4.1 10-9.7S17.6 2 12 2zm1 13-2.6-2.7L5.6 15l5.3-5.6 2.6 2.7 4.8-2.7L13 15z"/></svg>ফেসবুক পেজে মেসেজ দিন</a>
+    </div>
+    <p class="price">কোর্স ফি: <b>১৯৯ টাকা</b></p>
+  </header>
+
+  <!-- PROMO REEL -->
+  <section class="reveal">
+    <h2>ভিডিওটা <span class="y">আমি বানাইনি</span>,<br>এআই এজেন্ট বানিয়েছে</h2>
+    <div class="video">
+      <video src="../assets/promo-reel.mp4" poster="../assets/poster.jpg" controls playsinline preload="metadata"></video>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="reveal">
+    <h2>এখনো <span style="color:var(--red)">৪টা অ্যাপে</span><br>ঘোরাঘুরি করছেন?</h2>
+    <div class="card">
+      <p style="font-size:18px">স্ক্রিপ্টের জন্য এক অ্যাপ, থাম্বনেইলের জন্য আরেকটা, ভিডিওর জন্য আরেকটা, পোস্ট দিতে আবার আলাদা। প্রতিদিন ঘণ্টার পর ঘণ্টা চলে যায়।</p>
+      <div class="apps">
+        <div class="app"><span class="ic">📝</span>স্ক্রিপ্ট</div>
+        <div class="app"><span class="ic">🖼️</span>থাম্বনেইল</div>
+        <div class="app"><span class="ic">🎬</span>ভিডিও</div>
+        <div class="app"><span class="ic">📅</span>শিডিউল</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONE COMMAND DEMO -->
+  <section class="reveal" id="demo">
+    <h2>এই কোর্সে শিখবেন <span class="y">একটা কমান্ডেই</span><br>সব কাজ করাতে</h2>
+    <div class="cmd">
+      <div class="top"><i></i><i></i><i></i></div>
+      <div class="typed" id="typed"></div>
+      <div class="results">
+        <div class="res"><span class="ic">📝</span>স্ক্রিপ্ট<span class="tk">✓</span></div>
+        <div class="res"><span class="ic">🖼️</span>থাম্বনেইল<span class="tk">✓</span></div>
+        <div class="res"><span class="ic">🎙️</span>ভয়েস<span class="tk">✓</span></div>
+        <div class="res"><span class="ic">🎬</span>ভিডিও<span class="tk">✓</span></div>
+        <div class="res wide"><span class="ic">📅</span>ফেসবুক, ইউটিউব, ইনস্টাগ্রাম, টিকটকে অটো শিডিউল<span class="tk">✓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="reveal">
+    <h2>কোর্সে যা পাবেন</h2>
+    <div class="card">
+      <ul class="ticks">
+        <li>৫২টা প্র্যাকটিক্যাল পাঠ আর ৯টা বোনাস পাঠ, স্ক্রিন দেখিয়ে ধাপে ধাপে, শুধু থিওরি নয়, আসল কাজ</li>
+        <li>প্রতিটা পাঠের সাথে PDF গাইড</li>
+        <li>কপি করে বসানোর মতো রেডি কমান্ড</li>
+        <li>আমি নিজে পেজের ভিডিওগুলো কীভাবে বানাই, সেটাও দেখাব</li>
+        <li>হোয়াটসঅ্যাপ গ্রুপ "Ai Agent Full automation"-এ পাঠ আসবে ক্রম অনুযায়ী, টেলিগ্রাম গ্রুপেও সাপোর্ট</li>
+        <li>কম্পিউটার লাগবে না, শুধু মোবাইল দিয়েই সব করা যাবে</li>
+        <li>বিগিনার থেকে শুরু, আগে কিছু না জানলেও চলবে</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ALL-IN-ONE COUNTS -->
+  <section class="reveal" id="all">
+    <h2>এখন পর্যন্ত <span class="y">যা যা তৈরি</span>,<br>সব পাচ্ছেন কোর্সে</h2>
+    <div class="counts">
+      <div class="cnt"><b>৫২</b><span>প্র্যাকটিক্যাল পাঠ</span></div>
+      <div class="cnt"><b>৯</b><span>বোনাস পাঠ</span></div>
+      <div class="cnt"><b>২৬০</b><span>রেডি কমান্ড</span></div>
+      <div class="cnt"><b>৮</b><span>ভিডিও কিট</span></div>
+      <div class="cnt"><b>৮</b><span>রেডি স্কিল</span></div>
+      <div class="cnt"><b>৫</b><span>অ্যাডভান্সড টুল</span></div>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section id="demos">
+    <h2>নিজের চোখে <span class="y">ডেমো দেখুন</span></h2>
+    <p class="swipe">👉 ডানে-বামে সোয়াইপ করুন</p>
+    <div class="slides" id="slides">
+
+      <!-- 1 command box -->
+      <article class="slide">
+        <div class="phone"><div class="bar">📦 কমান্ড বক্স <small>২৬০টা কমান্ড</small></div>
+          <div class="pbody">
+            <div class="search">🔍 <span class="tw" data-t="ভয়েস"></span></div>
+            <div class="chips"><i class="on">সব</i><i>মডিউল ৭</i><i>⭐ প্রিয়</i></div>
+            <div class="cmdc a1"><small>পাঠ ২৩ · স্ক্রিপ্ট থেকে ভয়েস</small><p>এই স্ক্রিপ্ট থেকে পরিষ্কার বাংলা ভয়েস স্ক্রিপ্ট দাও, নাম বা লেবেল ছাড়া…</p><button class="copy">কপি</button></div>
+            <div class="cmdc a2"><small>পাঠ ২৪ · চরিত্রভেদে ভয়েস</small><p>গল্পের প্রতিটা চরিত্রের জন্য আলাদা ভয়েস বেছে দাও…</p><button>কপি</button></div>
+            <div class="cmdc a3"><small>পাঠ ২৫ · উচ্চারণ ঠিক করা</small><p>এই শব্দগুলোর উচ্চারণ ভুল হচ্ছে, বানান বদলে দাও…</p><button>কপি</button></div>
+          </div></div>
+        <h3>কমান্ড বক্স অ্যাপ</h3>
+        <p>কোর্সের ২৬০টা রেডি কমান্ড এক জায়গায়। খুঁজুন, এক চাপে কপি করুন, এআই এজেন্টে বসান।</p>
+      </article>
+
+      <!-- 2 problems -->
+      <article class="slide">
+        <div class="phone"><div class="bar">🛠️ সমস্যা ও সমাধান</div>
+          <div class="pbody">
+            <div class="chips"><i class="on">লগইন</i><i>ভিডিও</i><i>পোস্ট</i><i>বাংলা লেখা</i></div>
+            <div class="qa open a1"><b>লগইন কোড আসছে না</b><ol><li>স্প্যাম ফোল্ডার দেখুন</li><li>১ মিনিট অপেক্ষা করে আবার চান</li><li>ঠিক ইমেইল দিয়েছেন কিনা মিলিয়ে নিন</li></ol></div>
+            <div class="qa a2"><b>ভিডিও ডাউনলোড হচ্ছে না</b></div>
+            <div class="qa a3"><b>বাংলা লেখা ভেঙে যাচ্ছে</b></div>
+            <div class="qa a4"><b>পোস্ট শিডিউল হয়নি</b></div>
+          </div></div>
+        <h3>২০০+ সমস্যার সমাধান</h3>
+        <p>আটকে গেলে খুঁজে নিন। প্রতিটা সমস্যার সাথে ধাপে ধাপে সমাধান লেখা আছে।</p>
+      </article>
+
+      <!-- 3 planner -->
+      <article class="slide">
+        <div class="phone"><div class="bar">📅 ৩০ দিনের পোস্ট প্ল্যানার</div>
+          <div class="pbody">
+            <div class="day a1"><b>দিন ১</b><span class="fmt">রিল</span><p>৫টা ভুল যা পেজের রিচ কমায়</p></div>
+            <div class="day a2"><b>দিন ২</b><span class="fmt f2">ছবি পোস্ট</span><p>এক মিনিটের টিপস</p></div>
+            <div class="day a3"><b>দিন ৩</b><span class="fmt f3">গল্প</span><p>ছোট নাটকের মতো গল্প</p></div>
+            <div class="day a4"><b>দিন ৪</b><span class="fmt">রিল</span><p>আগে-পরে তুলনা</p></div>
+            <div class="day a5"><b>দিন ৫</b><span class="fmt f2">কুইজ</span><p>দর্শককে প্রশ্ন</p></div>
+          </div></div>
+        <h3>৩০ দিনের পোস্ট প্ল্যানার</h3>
+        <p>নিজের পেজের টপিক দিলেই পুরো মাসের পোস্ট প্ল্যান, প্রতিদিনের কমান্ডসহ।</p>
+      </article>
+
+      <!-- 4 login -->
+      <article class="slide">
+        <div class="phone dark"><div class="pbody center">
+            <div class="lock">🔐</div>
+            <h4>শিক্ষার্থী লগইন</h4>
+            <label>ফোন নম্বর</label><div class="inp">01XXX-XXXXXX</div>
+            <label>নিজের ৬ সংখ্যার কোড</label><div class="inp dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="go">ঢুকুন</div>
+            <div class="ok">✓ স্বাগতম!</div>
+          </div></div>
+        <h3>প্রত্যেকের আলাদা লগইন</h3>
+        <p>প্রতিটা শিক্ষার্থী নিজের ফোন নম্বর আর নিজের কোড দিয়ে ঢুকবেন।</p>
+      </article>
+
+      <!-- 5 support chat -->
+      <article class="slide">
+        <div class="phone"><div class="bar">💬 সাপোর্ট চ্যাট <small>২৪ ঘণ্টা</small></div>
+          <div class="pbody chat">
+            <div class="msg me a1">ভিডিওতে বাংলা সাবটাইটেল কীভাবে বসাব?</div>
+            <div class="msg bot a2">পাঠ ২৭ দেখুন। ধাপ ১: স্ক্রিপ্ট দিন। ধাপ ২: কমান্ড বক্সের "সাবটাইটেল" কমান্ডটা কপি করে বসান।</div>
+            <div class="msg me a3">ধন্যবাদ! কাজ হয়েছে 😊</div>
+            <div class="typing a4"><i></i><i></i><i></i></div>
+            <div class="left">আজ বাকি ১৮/২০টা প্রশ্ন</div>
+          </div></div>
+        <h3>২৪ ঘণ্টা সাপোর্ট চ্যাট</h3>
+        <p>রাত-দিন যখন খুশি প্রশ্ন করুন, কোর্সের পাঠ মিলিয়ে এআই উত্তর দেবে। দিনে ২০টা প্রশ্ন।</p>
+      </article>
+
+      <!-- 6 roadmap -->
+      <article class="slide">
+        <div class="phone"><div class="bar">🗺️ আমার রোডম্যাপ</div>
+          <div class="pbody">
+            <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" class="trk"/><circle cx="18" cy="18" r="15.9" class="prg"/></svg><span>দিন ৭<small>৩০ এর মধ্যে</small></span></div>
+            <div class="task done a1"><i>✓</i>দিন ৫: থাম্বনেইল টেমপ্লেট বানানো</div>
+            <div class="task done a2"><i>✓</i>দিন ৬: প্রথম ভয়েস স্ক্রিপ্ট</div>
+            <div class="task tick a3"><i>✓</i>দিন ৭: প্রথম রিল শিডিউল</div>
+            <div class="task a4"><i></i>দিন ৮: ক্যাপশন ও হ্যাশট্যাগ</div>
+          </div></div>
+        <h3>নিজের ৩০ দিনের রোডম্যাপ</h3>
+        <p>৫টা প্রশ্নের উত্তর দিলেই আপনার জন্য দিন ধরে কাজের প্ল্যান। কাজ শেষে টিক দিন।</p>
+      </article>
+
+      <!-- 7 leaderboard -->
+      <article class="slide">
+        <div class="phone"><div class="bar">🏆 লিডারবোর্ড</div>
+          <div class="pbody">
+            <div class="lb"><span>🥇 রাফি</span><div><i style="--w:90%"></i></div><b>১৮ দিন</b></div>
+            <div class="lb"><span>🥈 সুমি</span><div><i style="--w:75%"></i></div><b>১৫ দিন</b></div>
+            <div class="lb"><span>🥉 তানভীর</span><div><i style="--w:60%"></i></div><b>১২ দিন</b></div>
+            <div class="lb"><span>৪ নাদিয়া</span><div><i style="--w:45%"></i></div><b>৯ দিন</b></div>
+            <div class="lb me"><span>৫ আপনি</span><div><i style="--w:35%"></i></div><b>৭ দিন</b></div>
+          </div></div>
+        <h3>লিডারবোর্ড</h3>
+        <p>কে কত দিনের কাজ শেষ করলো, সবাই দেখবে। একে অপরকে দেখে কাজের আগ্রহ বাড়ে।</p>
+      </article>
+
+      <!-- 8 video kits -->
+      <article class="slide">
+        <div class="phone"><div class="bar">🎬 ৮টা ভিডিও কিট</div>
+          <div class="pbody tiles">
+            <div class="tl a1">✍️<span>টেক্সট ও কোট রিল</span></div>
+            <div class="tl a2">🖼️<span>ছবি দিয়ে স্লাইডশো</span></div>
+            <div class="tl a3">🎨<span>কার্টুন গল্প</span></div>
+            <div class="tl a4">✨<span>মোশন প্রোমো</span></div>
+            <div class="tl a5">🎙️<span>ফেসলেস ইউটিউব</span></div>
+            <div class="tl a6">✂️<span>লম্বা থেকে শর্টস</span></div>
+            <div class="tl a7">💬<span>বাংলা সাবটাইটেল</span></div>
+            <div class="tl a8">🛍️<span>প্রোডাক্ট বিজ্ঞাপন</span></div>
+          </div></div>
+        <h3>৮টা রেডি ভিডিও কিট</h3>
+        <p>৮ রকম ভিডিও বানানোর আলাদা কিট। কিট বসিয়ে টপিক দিলেই সেই স্টাইলে ভিডিওর কাজ শুরু।</p>
+      </article>
+
+      <!-- 9 skill pack -->
+      <article class="slide">
+        <div class="phone"><div class="bar">🧩 স্কিল প্যাক <small>৮টা</small></div>
+          <div class="pbody">
+            <div class="sk a1">✓ রিল স্ক্রিপ্ট</div><div class="sk a2">✓ হুক ও টাইটেল</div>
+            <div class="sk a3">✓ নাটকের মতো গল্প</div><div class="sk a4">✓ থাম্বনেইল প্রম্পট</div>
+            <div class="sk a5">✓ ফেসবুক ক্যাপশন</div><div class="sk a6">✓ ইউটিউব ও টিকটক এসইও</div>
+            <div class="sk a7">✓ কনটেন্ট ক্যালেন্ডার</div><div class="sk a8">✓ কমেন্টের উত্তর</div>
+          </div></div>
+        <h3>৮টা বাংলা স্কিল</h3>
+        <p>একবার বসিয়ে নিলে এজেন্ট আপনার পেজের নিয়মে স্ক্রিপ্ট, ক্যাপশন, এসইও লিখে দেবে।</p>
+      </article>
+
+      <!-- 10 advanced tools -->
+      <article class="slide">
+        <div class="phone"><div class="bar">🚀 অ্যাডভান্সড টুল <small>৫টা</small></div>
+          <div class="pbody">
+            <div class="tool a1"><b>📦 ফুল কনটেন্ট প্যাকেজ</b><span>এক টপিকে স্ক্রিপ্ট থেকে ক্যাপশন সব</span></div>
+            <div class="tool a2"><b>🔎 পেজ অডিট</b><span>পেজের দুর্বল জায়গা আর করণীয়</span></div>
+            <div class="tool a3"><b>🔥 ভাইরাল টপিক খোঁজা</b><span>এখন কী নিয়ে বানালে ভালো</span></div>
+            <div class="tool a4"><b>🗓️ সাপ্তাহিক ব্যাচ</b><span>৭ দিনের কনটেন্ট একসাথে</span></div>
+            <div class="tool a5"><b>👥 ক্লায়েন্ট পেজ ম্যানেজার</b><span>অন্যের পেজও গুছিয়ে চালানো</span></div>
+          </div></div>
+        <h3>৫টা অ্যাডভান্সড টুল</h3>
+        <p>যারা আরও এগোতে চান বা অন্যের পেজ চালাতে চান, তাদের জন্য।</p>
+      </article>
+
+      <!-- 11 lessons -->
+      <article class="slide">
+        <div class="phone"><div class="bar">🎓 পাঠ ৭ · কমান্ডের ফর্মুলা</div>
+          <div class="pbody">
+            <div class="player"><div class="scr"><div class="st s1">১. লক্ষ্য লিখুন</div><div class="st s2">২. টপিক আর দর্শক</div><div class="st s3">৩. স্টাইল ও দৈর্ঘ্য</div></div><div class="pb"><i></i></div></div>
+            <div class="pdf a1">📄 পাঠ ৭ গাইড.pdf</div>
+            <div class="pdf a2">📋 এই পাঠের কমান্ড</div>
+            <div class="list a3">পাঠ ১ – ৫২ ✓ &nbsp; বোনাস ১ – ৯ ✓<br><small>বোনাস: GitHub, কার্টুন ভিডিও</small></div>
+          </div></div>
+        <h3>৫২টা পাঠ + ৯টা বোনাস পাঠ</h3>
+        <p>প্রতিটা পাঠে স্ক্রিন দেখিয়ে ধাপে ধাপে ভিডিও, সাথে PDF গাইড আর কপি করার কমান্ড।</p>
+      </article>
+
+      <!-- 12 certificate -->
+      <article class="slide">
+        <div class="cert"><div class="cin">
+          <small class="ct">CERTIFICATE</small><b class="cs">of Completion</b>
+          <small>This is to certify that</small>
+          <div class="cn">Your Name</div>
+          <small>has successfully completed the<br><b>Ai Automation Course</b></small>
+          <div class="cf"><span>Date</span><span><svg viewBox="0 0 120 30"><path class="sig" d="M4 22c10-18 18-18 16 0s14-16 22-8 6 12 16 2 10-10 18-2 12 6 22-4 12 4 16 2"/></svg>Instructor</span></div>
+        </div></div>
+        <h3>কোর্স শেষে সার্টিফিকেট</h3>
+        <p>পুরো কোর্স শেষ করলে নিজের নামে সার্টিফিকেট পাবেন।</p>
+      </article>
+
+      <!-- 13 welcome + group -->
+      <article class="slide">
+        <div class="phone"><div class="bar grp">👥 Ai Agent Full automation</div>
+          <div class="pbody chat">
+            <div class="pdf a1">📄 নতুনদের স্বাগতম গাইড.pdf</div>
+            <div class="msg bot a2">আসসালামু আলাইকুম! আজকের পাঠ ভিডিও আর PDF দেওয়া হলো 🎬</div>
+            <div class="msg bot a3">প্রশ্ন থাকলে গ্রুপে বা সাপোর্ট চ্যাটে জানাবেন।</div>
+            <div class="left">হোয়াটসঅ্যাপ আর টেলিগ্রাম গ্রুপ</div>
+          </div></div>
+        <h3>স্বাগতম PDF আর গ্রুপ সাপোর্ট</h3>
+        <p>জয়েন করলেই শুরুর গাইড PDF। পাঠ আর সাপোর্ট আসবে হোয়াটসঅ্যাপ ও টেলিগ্রাম গ্রুপে।</p>
+      </article>
+
+    </div>
+    <div class="nav"><button class="arr" id="prev" aria-label="আগের ডেমো">‹</button><div class="dots" id="dots"></div><button class="arr" id="next" aria-label="পরের ডেমো">›</button></div>
+    <p class="note">ডেমোর নাম, নম্বর সব নমুনা, আসল শিক্ষার্থীর তথ্য নয়।</p>
+  </section>
+
+  <!-- STATS -->
+  <section class="reveal">
+    <div class="stats">
+      <div class="stat"><b>১৪</b><span>মডিউল</span></div>
+      <div class="stat"><b>৫২</b><span>পাঠ</span></div>
+      <div class="stat"><b>১০০%</b><span>বাংলায়</span></div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="reveal" id="modules">
+    <h2>পুরো কোর্সের <span class="y">মডিউল</span></h2>
+
+    <div class="level">বিগিনার</div>
+    <details><summary>মডিউল ১: এআই এজেন্ট কী, কীভাবে কাজ করে<small>এজেন্ট কী পারে, কী পারে না, কোন কাজে কোনটা</small></summary>
+      <ul><li>এক কমান্ডে পুরো কনটেন্ট প্যাকেজ</li><li>চ্যাটবট আর এআই এজেন্টের পার্থক্য</li><li>এজেন্টের নিজের কম্পিউটার, ব্রাউজার আর মেমরি</li><li>দুই এজেন্ট, কোনটা কোন কাজে ভালো</li></ul></details>
+    <details><summary>মডিউল ২: সেটআপ, অ্যাপ কানেক্ট আর ব্র্যান্ড মেমরি<small>অ্যাকাউন্ট খোলা থেকে পেজের ব্র্যান্ড মনে রাখানো</small></summary>
+      <ul><li>অ্যাকাউন্ট খোলা ও প্রথম চ্যাট</li><li>অ্যাপ কানেক্ট করা (জিমেইল, ক্যালেন্ডার, ড্রাইভ, শিডিউলার)</li><li>পেজের নাম, লোগো, রং, ফন্ট মনে রাখানো</li><li>অনুমতি নিয়ন্ত্রণ: পাসওয়ার্ড কখনো চ্যাটে নয়</li></ul></details>
+    <details><summary>মডিউল ৩: শক্তিশালী কমান্ড লেখা<small>প্রথমবারেই কাজের মতো ফল</small></summary>
+      <ul><li>কমান্ডের ফর্মুলা: লক্ষ্য, টপিক, দর্শক, স্টাইল, দৈর্ঘ্য, প্ল্যাটফর্ম</li><li>বাংলিশে কমান্ড, খাঁটি বাংলায় আউটপুট</li><li>নিজের মাস্টার প্রম্পট টেমপ্লেট</li><li>ভুল আউটপুট ঠিক করানোর কৌশল</li></ul></details>
+    <details><summary>মডিউল ৪: রিসার্চ আর আইডিয়া<small>এক মাসের টপিক আর ভাইরাল হুক</small></summary>
+      <ul><li>নিশ ঠিক করা আর ট্রেন্ড খোঁজা</li><li>অন্য পেজ ও চ্যানেল দেখে আইডিয়া</li><li>ভাইরাল টাইটেল ও হুক</li><li>৩০ দিনের কনটেন্ট ক্যালেন্ডার</li></ul></details>
+
+    <div class="level">ইন্টারমিডিয়েট: কনটেন্ট পাইপলাইন</div>
+    <details><summary>মডিউল ৫: স্ক্রিপ্ট<small>রিল, গল্প আর লম্বা ভিডিওর স্ক্রিপ্ট</small></summary>
+      <ul><li>রেজাল্ট দিয়ে শুরু হওয়া হুকে রিল স্ক্রিপ্ট</li><li>সিন স্ক্রিপ্ট আর ভয়েস স্ক্রিপ্ট আলাদা করা</li><li>নাটকের মতো গল্পের স্ক্রিপ্ট, চরিত্রভেদে ডায়লগ</li><li>লম্বা ইউটিউব ভিডিওর স্ক্রিপ্ট ও চ্যাপ্টার</li></ul></details>
+    <details><summary>মডিউল ৬: থাম্বনেইল ও পোস্ট ইমেজ<small>বড় বাংলা লেখাসহ নিজের ব্র্যান্ডে</small></summary>
+      <ul><li>ভালো থাম্বনেইলের লেআউট</li><li>এক কমান্ডে কয়েকটা থাম্বনেইল ভ্যারিয়েন্ট</li><li>বাংলা ফন্ট আর বড় লেখা ঠিক রাখা</li><li>নিজের ছবি দিয়ে ব্র্যান্ড টেমপ্লেট</li></ul></details>
+    <details><summary>মডিউল ৭: ভয়েসওভার<small>স্ক্রিপ্ট থেকে পরিষ্কার বাংলা ভয়েস</small></summary>
+      <ul><li>স্ক্রিপ্ট থেকে বাংলা ভয়েস</li><li>ভয়েস বাছাই আর চরিত্রভেদে ভয়েস বদল</li><li>উচ্চারণ ভুল ঠিক করা</li></ul></details>
+    <details><summary>মডিউল ৮: ভিডিও বানানো<small>পোস্ট করার মতো ফাইনাল ভিডিও</small></summary>
+      <ul><li>এআই দিয়ে ছোট ভিডিও ক্লিপ</li><li>ক্লিপ, ভয়েস, সাবটাইটেল, মিউজিক জুড়ে ফাইনাল এডিট</li><li>মোশন গ্রাফিক্স স্টাইলের ভিডিও</li><li>সাউন্ড ইফেক্ট আর এক ভিডিওর দুই সাইজ (৯:১৬, ১৬:৯)</li></ul></details>
+    <details><summary>মডিউল ৯: ক্যাপশন, হ্যাশট্যাগ ও এসইও<small>প্রতিটা প্ল্যাটফর্মের জন্য আলাদা</small></summary>
+      <ul><li>প্ল্যাটফর্ম অনুযায়ী ক্যাপশন</li><li>ইউটিউব টাইটেল, ডেসক্রিপশন, ট্যাগ ও আপলোড সেটিং</li><li>পোস্টের আগের চেকলিস্ট</li></ul></details>
+
+    <div class="level">অ্যাডভান্সড</div>
+    <details><summary>মডিউল ১০: অটো শিডিউল<small>এক কমান্ডে চার প্ল্যাটফর্মে</small></summary>
+      <ul><li>শিডিউলার অ্যাপ কানেক্ট করা</li><li>এক কমান্ডে সব প্ল্যাটফর্মে শিডিউল</li><li>সেরা পোস্টিং টাইম বের করা</li><li>পোস্টের পর রিপোর্ট আর পরের আইডিয়া</li></ul></details>
+    <details><summary>মডিউল ১১: নিরাপত্তা: আগে অ্যাপ্রুভাল, পরে অটো<small>পেজ ঝুঁকিতে না ফেলে অটোমেশন</small></summary>
+      <ul><li>সেমি-অটো সিস্টেম: এজেন্ট বানাবে, আপনি অ্যাপ্রুভ করবেন</li><li>কখন ফুল অটোতে যাবেন</li><li>কপিরাইট, ভুল তথ্য আর পেজ নিরাপদ রাখা</li></ul></details>
+    <details><summary>মডিউল ১২: সীমাবদ্ধতা ও সমস্যা সমাধান<small>আটকে গেলে নিজে সমাধান</small></summary>
+      <ul><li>2FA, ক্যাপচা আর লগইন সমস্যা</li><li>যেসব প্ল্যাটফর্মে শিডিউলার কাজ করে না</li><li>ক্রেডিট, লিমিট আর খরচের হিসাব</li><li>এআইয়ের সাধারণ ভুল ধরা ও ঠিক করানো</li></ul></details>
+    <details><summary>মডিউল ১৩: পুরো সিস্টেম অটোমেশন<small>প্রতিদিন নিজে থেকে চলা কনটেন্ট সিস্টেম</small></summary>
+      <ul><li>নির্দিষ্ট সময়ে নিজে থেকে চলা কাজ</li><li>নিজের স্টাইল রেখে বারবার ব্যবহার</li><li>একসাথে কয়েকটা পেজ চালানো</li></ul></details>
+
+    <div class="level">ফাইনাল প্রজেক্ট</div>
+    <details><summary>মডিউল ১৪: নিজের পেজের এক সপ্তাহ<small>সব ধাপ মিলিয়ে নিজের পেজ চালানো</small></summary>
+      <ul><li>এক কমান্ডে ৭টা রিল বানিয়ে অ্যাপ্রুভ করে শিডিউল</li><li>প্রজেক্ট রিভিউ চেকলিস্ট আর পরের ধাপ</li></ul></details>
+  </section>
+
+  <!-- BONUS -->
+  <section class="reveal" id="bonus">
+    <div class="card bonus">
+      <div class="tag">🎁 এক্সট্রা বোনাস</div>
+      <div class="bgrid">
+        <div class="bitem"><div class="ic">🎨</div><div><h3>কার্টুন ভিডিও বানানো</h3><p>গল্প থেকে চরিত্র, ডায়লগ আর নড়াচড়াসহ বাংলা কার্টুন স্টোরি ভিডিও কীভাবে বানাই, পুরোটা দেখাব।</p></div></div>
+        <div class="bitem"><div class="ic">🌐</div><div><h3>GitHub দিয়ে ফ্রি ওয়েব পেজ</h3><p>এই পেজটার মতো নিজের কোর্স বা ব্যবসার পেজ GitHub-এ ফ্রি হোস্ট করা শিখবেন।</p></div></div>
+        <div class="bitem"><div class="ic">📦</div><div><h3>রেডি মাস্টার প্রম্পট প্যাক</h3><p>থাম্বনেইল আর ক্যাপশনের টেমপ্লেটসহ।</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE -->
+  <section class="reveal" id="price">
+    <div class="card pricecard">
+      <p>পুরো কোর্স, সব বোনাস পাঠ, কমান্ড বক্স, কিট আর টুলসহ</p>
+      <div class="amt">১৯৯ টাকা</div>
+      <p>কোর্স ফি</p>
+    </div>
+  </section>
+
+  <!-- HOW TO JOIN -->
+  <section class="reveal" id="join">
+    <h2>কীভাবে <span class="y">জয়েন করবেন</span></h2>
+    <div class="card steps">
+      <div class="step"><p>হোয়াটসঅ্যাপে বা পেজের ইনবক্সে <b class="y">"কোর্স"</b> লিখে মেসেজ দিন</p></div>
+      <div class="step"><p>১৯৯ টাকা ফি দিয়ে জয়েন করার নিয়ম জেনে নিন</p></div>
+      <div class="step"><p>হোয়াটসঅ্যাপ গ্রুপে যুক্ত হয়ে প্রথম পাঠ থেকে শুরু করুন</p></div>
+    </div>
+    <div class="btns">
+      <a class="btn wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>হোয়াটসঅ্যাপে মেসেজ দিন</a>
+      <a class="btn fb js-fb" href="#" target="_blank" rel="noopener" hidden>ফেসবুক পেজে মেসেজ দিন</a>
+    </div>
+    <p class="price">কোর্স ফি: <b>১৯৯ টাকা</b></p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="reveal faq">
+    <h2>প্রশ্ন ও উত্তর</h2>
+    <details><summary>আগে কিছু না জানলে পারব?</summary><p>হ্যাঁ। কোর্স বিগিনার থেকে শুরু, প্রথম পাঠেই অ্যাকাউন্ট খোলা থেকে ধাপে ধাপে দেখানো হয়।</p></details>
+    <details><summary>পাঠগুলো কীভাবে পাব?</summary><p>হোয়াটসঅ্যাপ গ্রুপ "Ai Agent Full automation"-এ ক্রম অনুযায়ী ভিডিও, PDF আর কমান্ড আসবে।</p></details>
+    <details><summary>কোর্স কোন ভাষায়?</summary><p>পুরো কোর্স বাংলায়।</p></details>
+    <details><summary>কম্পিউটার না থাকলে পারব?</summary><p>হ্যাঁ। কম্পিউটার লাগবে না, মোবাইল দিয়েই পুরো কোর্স করা যাবে।</p></details>
+    <details><summary>কোর্স ফি কত?</summary><p>কোর্স ফি ১৯৯ টাকা। জয়েন করতে হোয়াটসঅ্যাপে বা ফেসবুক পেজে মেসেজ দিন।</p></details>
+  </section>
+
+  <footer>
+    <div class="brand"><img src="../assets/maruf.webp" alt=""><span>Pagepilot Maruf</span></div>
+    <p>Ai automation (অটো পোস্ট) কোর্স</p>
+  </footer>
+</main>
+
+<div class="sticky" id="sticky"><a class="btn wa js-wa" href="#" target="_blank" rel="noopener">হোয়াটসঅ্যাপে মেসেজ দিন</a></div>
+
+<script>
+/* ===== Settings: change these two lines ===== */
+const WHATSAPP = "8801765797851";          // country code + number, no + or spaces
+const FB_PAGE  = "https://www.facebook.com/share/1QBzPJh9o7/";                       // Facebook page link, e.g. https://m.me/yourpage (empty = button hidden)
+/* ============================================ */
+const waMsg = encodeURIComponent("আসসালামু আলাইকুম, Ai automation (অটো পোস্ট) কোর্স সম্পর্কে জানতে চাই।");
+document.querySelectorAll('.js-wa').forEach(a => a.href = `https://wa.me/${WHATSAPP}?text=${waMsg}`);
+document.querySelectorAll('.js-fb').forEach(a => { if (FB_PAGE) { a.href = FB_PAGE; a.hidden = false; } });
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* typing command + result cards popping one by one */
+const cmdText = "আমার পেজের জন্য \"এআই দিয়ে আয়\" টপিকে ৬০ সেকেন্ডের রিল বানাও: স্ক্রিপ্ট, থাম্বনেইল, ভয়েস, ভিডিও, তারপর রাত ৮টায় সব প্ল্যাটফর্মে শিডিউল করো।";
+let started = false;
+const demo = document.getElementById('demo');
+new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; runDemo(); } }, {threshold:.4}).observe(demo);
+function runDemo(){
+  const t = document.getElementById('typed'); const chars = [...cmdText]; let i = 0;
+  const res = demo.querySelectorAll('.res');
+  const tick = setInterval(() => {
+    t.textContent = chars.slice(0, ++i).join('');
+    if (i >= chars.length) { clearInterval(tick); res.forEach((r, k) => setTimeout(() => r.classList.add('on'), 250 + k * 380)); }
+  }, 28);
+}
+
+/* demo carousel: active slide plays its animation */
+const slides = document.getElementById('slides'), items = [...slides.querySelectorAll('.slide')], dots = document.getElementById('dots');
+items.forEach((s, k) => { const d = document.createElement('i'); d.onclick = () => go(k); dots.appendChild(d); });
+let cur = -1, timers = [];
+function activate(k){
+  if (k === cur) return; cur = k;
+  timers.forEach(clearTimeout); timers = [];
+  items.forEach((s, j) => s.classList.toggle('act', j === k));
+  [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
+  const s = items[k];
+  s.querySelectorAll('.tw').forEach(el => { const t = [...el.dataset.t]; el.textContent = ''; t.forEach((c, i) => timers.push(setTimeout(() => el.textContent += c, 400 + i * 180))); });
+  s.querySelectorAll('.copy').forEach(b => { b.textContent = 'কপি'; timers.push(setTimeout(() => b.textContent = 'কপি ✓', 2300)); });
+}
+function go(k){ k = Math.max(0, Math.min(items.length - 1, k)); slides.scrollTo({left: items[k].offsetLeft - (slides.clientWidth - items[k].clientWidth) / 2, behavior: 'smooth'}); }
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(items.indexOf(e.target)); }), {root: slides, threshold: .6});
+items.forEach(s => so.observe(s));
+
+/* sticky button after hero */
+const ctaTop = document.getElementById('cta-top'), sticky = document.getElementById('sticky');
+new IntersectionObserver(es => sticky.classList.toggle('show', !es[0].isIntersecting)).observe(ctaTop);
+</script>
+</body>
+</html>
