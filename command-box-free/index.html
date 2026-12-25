@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>এআই কমান্ড বক্স (ফ্রি) | Pagepilot Maruf</title>
+<meta name="description" content="পেজের কনটেন্ট বানানোর রেডি এআই কমান্ড। খুঁজুন, এক চাপে কপি করুন। ফ্রি।">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="কমান্ড বক্স ফ্রি">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:"HS";src:url("fonts/hind-siliguri-bold.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --bg1:#0b0f2e;--bg2:#2a1260;--panel:rgba(17,22,64,.82);--panel2:rgba(30,36,92,.9);
+  --line:rgba(140,150,255,.18);--text:#fff;--muted:#b9bfe8;--yellow:#ffd21f;--cyan:#38e1ff;--green:#25d366;--red:#ff4d5e;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"HS","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;color:var(--text);
+  background:linear-gradient(160deg,var(--bg1) 0%,#151a4a 45%,var(--bg2) 100%) fixed;min-height:100vh;line-height:1.55;font-size:16px}
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bgfx:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+.glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.35}
+.g1{background:#7b3cff;top:-30vmax;left:-25vmax;animation:drift1 22s ease-in-out infinite alternate}
+.g2{background:#1fb8ff;bottom:-35vmax;right:-30vmax;opacity:.22;animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(12vmax,10vmax)}}
+@keyframes drift2{to{transform:translate(-10vmax,-12vmax)}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}.card{animation:none!important}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:env(safe-area-inset-top) calc(14px + env(safe-area-inset-right)) 90px calc(14px + env(safe-area-inset-left))}
+body{overflow-x:clip}
+header.top{display:flex;align-items:center;gap:10px;padding:14px 2px 6px}
+.avatar{width:44px;height:44px;border-radius:50%;border:3px solid var(--yellow);object-fit:cover;flex:none;background:#222}
+.brand{font-size:17px;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:12.5px;line-height:1.2}
+.hero{padding:6px 2px 10px}
+.hero h1{margin:4px 0 2px;font-size:30px;line-height:1.25;text-shadow:0 2px 0 #050826}
+.hero h1 .k{color:var(--yellow)}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+.stats{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.stat b{color:var(--yellow);font-weight:700}
+.sticky{position:sticky;top:0;z-index:5;padding:10px 0 8px;margin:0 -14px;padding-left:14px;padding-right:14px;
+  background:linear-gradient(180deg,rgba(11,15,46,.97) 70%,rgba(11,15,46,.0));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:17px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.55);
+  border-radius:14px;padding:12px 44px 12px 44px;outline:none}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.search input::placeholder{color:#9aa1d6}
+.search input:focus{border-color:var(--yellow);box-shadow:0 0 0 4px rgba(255,210,31,.15)}
+.search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;opacity:.85}
+.search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.12);color:#fff;
+  width:30px;height:30px;border-radius:50%;font-size:18px;line-height:30px;cursor:pointer;display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:14.5px;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--yellow);color:#14123a;border-color:var(--yellow)}
+.chip .n{opacity:.7;font-size:12.5px;margin-left:4px}
+.result{color:var(--muted);font-size:14px;margin:6px 2px 0;min-height:20px}
+.mod{margin-top:22px}
+.mod h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.mod h2 .tag{font-size:13px;background:var(--yellow);color:#14123a;border-radius:8px;padding:1px 9px}
+.lesson{margin:14px 0 6px}
+.lesson h3{font-size:16.5px;margin:0;color:#fff}
+.lesson h3 .lb{display:inline-block;color:var(--cyan);font-size:13.5px;margin-right:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:14px;padding:12px 12px 12px 14px;margin:10px 0;
+  box-shadow:0 8px 24px rgba(3,5,30,.35);animation:pop .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.card .t{font-size:15.5px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card .ctx{color:var(--muted);font-size:13.5px;margin-top:2px}
+.card pre{font:inherit;font-weight:500;font-size:15.5px;white-space:pre-wrap;word-break:break-word;margin:10px 0 10px;background:rgba(5,8,38,.55);
+  border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;color:#f3f4ff;max-height:none}
+.card pre.clip{max-height:230px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copy{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:10px 18px;background:var(--yellow);color:#14123a;cursor:pointer;min-height:44px;
+  box-shadow:0 4px 0 #b89300;transition:transform .08s}
+.copy:active{transform:translateY(2px);box-shadow:0 2px 0 #b89300}
+.copy.done{background:var(--green);color:#03240f;box-shadow:0 4px 0 #128a43}
+.ghost{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:#fff;border-radius:12px;padding:9px 12px;cursor:pointer;min-height:44px}
+.star{border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:#6b72b3;padding:2px 2px 0;flex:none;min-width:36px;min-height:36px}
+.star.on{color:var(--yellow)}
+.fill{display:inline-block;font-size:12px;color:#14123a;background:var(--cyan);border-radius:6px;padding:0 7px;margin-left:2px}
+mark{background:rgba(255,210,31,.85);color:#14123a;border-radius:3px;padding:0 1px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.tip{background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.35);border-radius:14px;padding:10px 12px;font-size:14px;color:#dff8ff;margin-top:12px}
+.tip b{color:var(--yellow)}
+.install{display:none;margin-top:10px}
+.pwa{display:flex;align-items:center;gap:10px;margin:6px 0 10px;padding:10px 8px 10px 10px;background:linear-gradient(135deg,rgba(56,225,255,.16),rgba(123,60,255,.22));border:2px solid rgba(56,225,255,.55);border-radius:16px;box-shadow:0 8px 24px rgba(3,5,30,.4)}
+.pwa[hidden]{display:none}
+.pwa img{width:46px;height:46px;border-radius:12px;flex:none;border:2px solid var(--yellow)}
+.pwa .pt{flex:1;min-width:0;line-height:1.3}
+.pwa .pt b{display:block;font-size:16px;color:#fff}
+.pwa .pt small{display:block;font-size:13px;color:var(--muted)}
+.pwa .pgo{font:inherit;font-size:15px;font-weight:700;background:var(--yellow);color:#14123a;border:0;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer;flex:none}
+.pwa .px{font:inherit;font-size:22px;line-height:1;background:transparent;border:0;color:var(--muted);min-width:36px;min-height:44px;cursor:pointer;flex:none}
+.pglink{display:block;width:100%;margin:12px 0 0;font:inherit;font-size:14px;color:var(--cyan);background:transparent;border:1px dashed rgba(56,225,255,.5);border-radius:12px;padding:9px 10px;min-height:44px;cursor:pointer}
+.pglink[hidden]{display:none}
+.psheet{position:fixed;inset:0;z-index:60;background:rgba(3,5,25,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.psheet[hidden]{display:none}
+.psheet .pbox{width:100%;max-width:520px;background:#141a52;border:2px solid rgba(255,210,31,.6);border-radius:20px;padding:16px 16px 14px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.psheet h3{margin:0 0 4px;font-size:20px;color:var(--yellow)}
+.psheet .psub{margin:0 0 8px;color:var(--muted);font-size:14px}
+.psheet ol{margin:0 0 12px;padding-left:24px}
+.psheet li{margin:8px 0;font-size:16px;line-height:1.45}
+.psheet li b{color:var(--yellow)}
+.psheet .pnote{background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.35);border-radius:12px;padding:8px 10px;font-size:14px;color:#dff8ff;margin:0 0 12px}
+.psheet .pok{width:100%;font:inherit;font-size:17px;font-weight:700;background:var(--yellow);color:#14123a;border:0;border-radius:14px;min-height:48px;cursor:pointer}
+.magic{margin:8px 0 14px;background:linear-gradient(160deg,rgba(255,210,31,.14),rgba(123,60,255,.16));border:2px solid rgba(255,210,31,.6);border-radius:18px;padding:14px 12px 6px;box-shadow:0 10px 30px rgba(3,5,30,.45)}
+.magic .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.magic h2{margin:0;font-size:22px;line-height:1.3}
+.magic h2 .k{color:var(--yellow)}
+.magic .ms{color:var(--muted);font-size:14px;margin:4px 0 0}
+.magic .mtog{flex:none;font-size:13px;min-height:38px;padding:6px 10px}
+.magic .card{border-left-color:var(--cyan)}
+.magic .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#14123a;font-size:15px;margin-right:8px;flex:none}
+.magic .card .t{align-items:center;justify-content:flex-start;font-size:17px}
+.magic.min .card pre,.magic.min .card .row,.magic.min .tip{display:none}
+.magic.min .card{padding:8px 12px;margin:6px 0}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:var(--green);color:#03240f;font-weight:700;border-radius:999px;padding:10px 20px;z-index:20;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.totop{position:fixed;right:14px;bottom:20px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:var(--panel2);color:var(--yellow);font-size:22px;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);display:none;cursor:pointer}
+.gate{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0b0f2e,#2a1260)}
+.gate.hide{display:none}
+.gbox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:pop .4s cubic-bezier(.34,1.56,.64,1) both}
+.gbox img{width:84px;height:84px;border-radius:50%;border:4px solid var(--yellow);object-fit:cover}
+.gbox h2{margin:10px 0 2px;font-size:24px}.gbox h2 .k{color:var(--yellow)}
+.gbox p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.gbox input{width:100%;font:inherit;font-size:20px;text-align:center;letter-spacing:1px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.55);border-radius:14px;padding:12px;outline:none}
+.gbox input:focus{border-color:var(--yellow);box-shadow:0 0 0 4px rgba(255,210,31,.15)}
+.gbox .copy{width:100%;margin-top:12px}
+.gerr{color:var(--red);min-height:22px;font-size:14px;margin-top:8px}
+.gnote{font-size:12.5px!important;margin:4px 0 0!important}
+.gbox.loading p,.gbox.loading input,.gbox.loading .gnote{display:none}
+footer .out{color:var(--yellow);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;padding:0 4px}
+.gbox.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;background:rgba(9,12,40,.96);border-top:1px solid var(--line);
+  padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tabs a{flex:1;max-width:160px;text-align:center;color:var(--muted);text-decoration:none;font-size:13.5px;padding:4px 2px;border-radius:12px;line-height:1.3}
+.tabs a span{display:block;font-size:20px}
+.tabs a.on{color:var(--yellow);background:rgba(255,210,31,.1)}
+.wrap{padding-bottom:110px!important}
+.totop{bottom:86px!important}.toast{bottom:90px!important}
+.quick{display:grid;gap:10px;margin:6px 0 4px}
+.qcard{background:rgba(255,210,31,.08);border:1px solid rgba(255,210,31,.4);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.qcard b{color:var(--yellow);display:block;font-size:15.5px;margin-bottom:2px}
+.fix{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:12px 14px;margin:10px 0;animation:pop .35s cubic-bezier(.34,1.56,.64,1) both}
+.fix .q{font-size:16px}
+.fix .a{margin-top:8px;padding:8px 10px;background:rgba(5,8,38,.55);border-radius:10px;border:1px solid rgba(255,255,255,.08);font-size:15px}
+.fix .a .ar{color:var(--green);font-weight:700;margin-right:4px}
+.fix .from{display:block;color:var(--cyan);font-size:12.5px;margin-top:4px}
+.mini{font:inherit;font-size:13.5px;border:0;border-radius:10px;padding:6px 12px;background:var(--yellow);color:#14123a;cursor:pointer;margin-top:8px;min-height:36px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:8px}
+.panel label{display:block;font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.panel input,.panel select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:12px;padding:10px 12px;outline:none;color-scheme:dark}
+.panel input:focus,.panel select:focus{border-color:var(--yellow)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.copy.wide{width:100%}
+.note{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+.plan{margin-top:16px}
+.prow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:8px 0}
+.prow .d{text-align:center;background:rgba(255,210,31,.12);border-radius:10px;padding:4px 2px;font-size:12.5px;color:var(--muted);line-height:1.3}
+.prow .d b{display:block;color:var(--yellow);font-size:20px}
+.prow .f{display:inline-block;font-size:12px;background:var(--cyan);color:#06233a;border-radius:6px;padding:0 7px;margin-bottom:2px}
+.prow .tp{font-size:15.5px}
+.row.center{justify-content:center;margin-top:12px}
+a.copy{display:inline-flex;align-items:center;text-decoration:none}
+[hidden]{display:none!important}
+footer{color:var(--muted);text-align:center;font-size:13px;margin-top:40px}
+footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yellow);vertical-align:middle;margin-right:6px}
+@media (min-width:600px){.hero h1{font-size:36px}}
+
+.chatlog{display:flex;flex-direction:column;gap:10px;margin:10px 0 0}
+.msg{max-width:92%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.6;word-wrap:break-word;white-space:normal}
+.msg.u{align-self:flex-end;background:rgba(255,210,31,.16);border:1px solid rgba(255,210,31,.4);border-bottom-right-radius:5px}
+.msg.b{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.e{align-self:center;background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.4);font-size:14.5px}
+.msg pre{white-space:pre-wrap;background:var(--panel2);border:1px solid rgba(56,225,255,.35);border-radius:10px;padding:9px 10px;margin:8px 0 4px;font:inherit;font-size:14.5px}
+.msg .cp{font:inherit;font-size:13px;border:0;border-radius:8px;padding:4px 10px;background:var(--cyan);color:#0b0f2e;cursor:pointer;margin-bottom:4px}
+.typing{opacity:.75}
+.typing:after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.botbar{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;align-items:flex-end;margin-top:12px;padding:8px;background:rgba(9,12,40,.94);border:1px solid var(--line);border-radius:16px}
+.botbar textarea{flex:1;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:12px;padding:9px 11px;resize:none;outline:none;min-height:46px;max-height:140px}
+.botbar textarea:focus{border-color:var(--yellow)}
+.botbar .copy{padding:10px 14px}
+.botmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
+.botmeta button{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sugg button{font:inherit;font-size:14px;color:#fff;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+
+.rq{margin-bottom:14px}.rq b{display:block;font-size:15.5px;margin-bottom:6px}
+.ropts{display:flex;flex-wrap:wrap;gap:8px}
+.ropt{margin:0!important;color:#fff!important;font-size:14.5px!important}
+.ropt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ropt span{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.ropt input:checked+span{background:var(--yellow);color:#14123a;border-color:var(--yellow)}
+.ropt input:focus-visible+span{outline:2px solid var(--cyan)}
+.ghost.wide{width:100%;margin-top:10px}
+.rsum{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.rsl{font-size:17px}.rsl b{color:var(--yellow)}
+.rbar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;margin:10px 0 4px;overflow:hidden}
+.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--green));border-radius:99px;transition:width .4s}
+.rsl2{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rtags span{font-size:12.5px;background:rgba(56,225,255,.12);border:1px solid rgba(56,225,255,.35);border-radius:8px;padding:1px 8px}
+.rsum .out{color:var(--yellow);background:none;border:0;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:8px 0 0}
+.rday{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:9px 0;overflow:hidden}
+.rday.today{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,210,31,.25)}
+.rday.done{opacity:.78}.rday.done .rdn{background:rgba(37,211,102,.18)}.rday.done .rdn b{color:var(--green)}
+.rdh{display:grid;grid-template-columns:54px minmax(0,1fr) 26px;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#fff;font:inherit;padding:9px 10px;cursor:pointer}
+.rdn{text-align:center;background:rgba(255,210,31,.12);border-radius:10px;padding:3px 2px;font-size:12px;color:var(--muted);line-height:1.2}
+.rdn b{display:block;color:var(--yellow);font-size:20px}
+.rdt{font-size:15px;line-height:1.4}.rdt small{display:block;color:var(--muted);font-size:12.5px}.rdt em{color:var(--yellow);font-style:normal}
+.rck{color:var(--green);font-size:20px;text-align:center}
+.rbody{padding:0 12px 12px}
+.rles{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.rlh{font-size:15.5px;margin-bottom:6px}.rlh .lb{display:inline-block;font-size:12px;background:var(--cyan);color:#06233a;border-radius:6px;padding:0 7px;margin-right:6px}
+.rout,.rtask,.rtip{margin:6px 0;font-size:14.5px}.rout{color:var(--muted)}.rtask b{color:var(--yellow)}
+.rtip{background:rgba(56,225,255,.1);border-radius:10px;padding:6px 9px}
+.rcmd{background:rgba(5,8,38,.55);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 10px;margin:8px 0}
+.rct{font-size:13.5px;color:var(--cyan);margin-bottom:4px}
+.rcmd pre{white-space:pre-wrap;word-wrap:break-word;margin:0 0 6px;font:inherit;font-size:14.5px}
+.rcmd pre.clip{max-height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.rfoot{margin-top:10px;gap:8px}
+.rnudge{display:block;text-decoration:none;color:#fff;margin-top:12px;background:linear-gradient(90deg,rgba(255,210,31,.18),rgba(56,225,255,.12));border:1px solid rgba(255,210,31,.5);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.rnudge b{color:var(--yellow)}
+
+.rboard{background:var(--panel);border:1px solid rgba(255,210,31,.45);border-radius:16px;padding:12px 14px;margin:12px 0}
+.rbh{display:flex;align-items:baseline;gap:8px;font-size:17px}.rbh b{color:var(--yellow)}.rbh small{color:var(--muted);font-size:13px}
+.brow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.brow:last-of-type{border-bottom:0}
+.brow .bk{text-align:center;font-size:17px;color:var(--muted)}
+.brow .bd{color:var(--yellow);font-size:14px;white-space:nowrap}
+.brow.me{background:rgba(255,210,31,.12);border-radius:10px}
+.bnote{color:var(--muted);font-size:13px;margin:8px 0 0}
+.bacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bacts button{font:inherit;font-size:13.5px;background:none;border:0;color:var(--yellow);text-decoration:underline;cursor:pointer;padding:4px 0}
+.bform{margin-top:10px;background:rgba(5,8,38,.5);border-radius:12px;padding:10px}
+.bform input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:10px;padding:8px 10px;outline:none}
+.bform label{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:10px 0}
+.bform input[type=checkbox]{width:20px;height:20px;accent-color:#ffd21f}
+
+/* ---- video kits ---- */
+.tabs a{font-size:12.5px}
+.kitsteps{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:10px 0}
+.kitsteps summary{cursor:pointer;padding:10px 0;font-size:16px}
+.kitsteps ol{margin:0 0 12px;padding-left:22px;color:var(--muted);font-size:14.5px}
+.kitsteps ol b{color:var(--text)}
+.kit{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:14px;padding:14px;margin:12px 0}
+.kit h3{margin:0 0 4px;font-size:19px}
+.kit h3 small{color:var(--muted);font-size:13px;font-weight:400}
+.kit p{margin:4px 0;color:var(--muted);font-size:14.5px}
+.kit p.need b{color:var(--text)}
+.kbtns{display:flex;flex-direction:column;gap:8px;margin:12px 0 6px}
+.kbtns .copy{width:100%;justify-content:center;text-align:center}
+.copy.alt{background:transparent;color:var(--yellow);border:2px solid var(--yellow)}
+.copy.go{background:var(--cyan);color:#06213a}
+.kmore{margin-top:6px}
+.kmore summary{cursor:pointer;color:var(--yellow);padding:6px 0;font-size:15px}
+.kp{background:rgba(5,8,38,.55);border-radius:10px;padding:10px;margin:8px 0}
+.kp .pt{font-size:14.5px;margin-bottom:4px}
+.kp pre{font:inherit;font-size:14.5px;white-space:pre-wrap;word-break:break-word;margin:0 0 8px;color:#e8eaff}
+.kp .copy{font-size:14px;min-height:38px;padding:6px 14px}
+.ksrc{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-word}
+.knote{font-size:13.5px;color:var(--muted);background:rgba(56,225,255,.08);border:1px dashed rgba(56,225,255,.35);border-radius:12px;padding:10px 12px;margin:10px 0}
+.lock{margin:14px 0 24px;padding:14px 16px;border:1.5px dashed rgba(255,210,31,.55);border-radius:16px;background:rgba(255,210,31,.07);font-size:15px;line-height:1.6;text-align:center}
+.lock b{color:#ffd21f}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="bgfx"><div class="glow g1"></div><div class="glow g2"></div></div>
+<div class="wrap">
+  <header class="top">
+    <img class="avatar" src="img/maruf.jpg" alt="Pagepilot Maruf">
+    <div class="brand">Pagepilot Maruf<small>এআই কমান্ড বক্স · ফ্রি ভার্সন</small></div>
+  </header>
+  <div class="pwa" id="pwaBar" hidden>
+    <img src="icons/icon-192.png" alt="">
+    <div class="pt"><b>📲 হোম স্ক্রিনে রাখুন</b><small>অ্যাপের মতো এক চাপে খুলবে</small></div>
+    <button class="pgo" id="pwaGo" type="button">রাখুন</button>
+    <button class="px" id="pwaX" type="button" aria-label="এখন না">×</button>
+  </div>
+
+
+  <div id="vCmd" class="view">
+  <section class="magic" id="magic">
+    <div class="mh"><div><h2>⭐ শুরুতেই এই <span class="k">৭টা ম্যাজিক কমান্ড</span></h2>
+      <p class="ms">Muse চালানোর জন্য। ১ থেকে ৭, একটা একটা করে কপি করে Muse-কে দিন।</p></div>
+      <button class="ghost mtog" id="magicTog" type="button">ছোট করুন ▲</button></div>
+    <div class="tip">প্রতিটা কমান্ড আলাদা বক্সে। <b>[ ]</b> চিহ্নের জায়গায় নিজের তথ্য বসান, যেমন আপনার ব্র্যান্ডের নাম বা সময়।</div>
+    <div id="magicList"></div>
+  </section>
+
+  <section class="hero">
+    <h1>রেডি <span class="k">এআই কমান্ড</span><br>এক চাপে কপি</h1>
+    <p>পেজের রিল, স্ক্রিপ্ট, থাম্বনেইল আর ক্যাপশনের জন্য বাছাই করা কমান্ড। কপি করে আপনার এআই এজেন্টে পেস্ট করুন।</p>
+    <div class="stats"><span class="stat"><b id="sPrompts">০</b>টা কমান্ড</span><span class="stat"><b id="sLessons">০</b>টা পাঠ</span><span class="stat">ইন্টারনেট ছাড়াও চলে</span></div>
+    <div class="tip"><b>[ ]</b> চিহ্নের জায়গায় নিজের কথা বসাবেন, যেমন আপনার পেজের নাম বা টপিক। বাকি লেখা যেমন আছে তেমন রাখুন।</div>
+  </section>
+
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="খুঁজুন: হুক, থাম্বনেইল, ভয়েস, পাঠ ১৫…" aria-label="কমান্ড খুঁজুন">
+      <button class="clr" id="clr" aria-label="মুছুন">×</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <main id="list"></main>
+  <div class="lock">🔒 আরও <b>২৪৩টা কমান্ড</b> আছে।<br>এগুলো কোর্সের ছাত্রদের জন্য।</div>
+  </div>
+
+
+  <div id="vFix" class="view" hidden>
+    <section class="hero">
+      <h1>সমস্যা আর <span class="k">সমাধান</span></h1>
+      <p>এআই এজেন্ট নিয়ে কাজ করতে গিয়ে সবচেয়ে বেশি যেখানে আটকায়, তার সমাধান।</p>
+    </section>
+    <div class="quick" id="quick"></div>
+    <div class="sticky">
+      <div class="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+        <input id="fq" type="search" inputmode="search" autocomplete="off" placeholder="খুঁজুন: লগইন, ইংরেজি, ভয়েস, ক্রেডিট…" aria-label="সমস্যা খুঁজুন">
+        <button class="clr" id="fclr" aria-label="মুছুন">×</button>
+      </div>
+      <div class="chips" id="fchips"></div>
+      <div class="result" id="fresult"></div>
+    </div>
+    <main id="flist"></main>
+    <div class="lock">🔒 আরও <b>১৯৮টা সমস্যার সমাধান</b> আছে।<br>এগুলো কোর্সের ছাত্রদের জন্য।</div>
+  </div>
+
+
+  <div id="vPlan" class="view" hidden>
+    <section class="hero">
+      <h1>৩০ দিনের <span class="k">পোস্ট প্ল্যান</span></h1>
+      <p>পেজের বিষয় লিখুন, পোস্টের খসড়া তালিকা সাথে সাথে পাবেন। ফ্রি ভার্সনে প্রথম ৩টা পোস্ট দেখাবে।</p>
+    </section>
+    <form class="panel" id="pform" autocomplete="off">
+      <label>পেজের বিষয়<input id="pTopic" type="text" placeholder="যেমন: মোবাইল টিপস" required></label>
+      <label>দর্শক কারা<input id="pAud" type="text" placeholder="যেমন: বাংলাদেশের নতুন পেজ মালিক"></label>
+      <div class="two">
+        <label>সপ্তাহে কয়টা পোস্ট<select id="pPer"><option value="3">৩টা</option><option value="4">৪টা</option><option value="5" selected>৫টা</option><option value="6">৬টা</option><option value="7">৭টা (রোজ)</option></select></label>
+        <label>শুরুর তারিখ<input id="pStart" type="date" required></label>
+      </div>
+      <label>পোস্টের সময়<input id="pTime" type="text" value="রাত ৮টা"></label>
+      <button class="copy wide" type="submit">📅 প্ল্যান বানান</button>
+      <p class="note">এটা তৈরি টেমপ্লেট দিয়ে বানানো খসড়া, ইন্টারনেট বা এআই লাগে না। আসল টপিক পেতে নিচের বাটনে কপি করে আপনার এআই এজেন্টে দিন।</p>
+    </form>
+    <div id="pout"></div>
+  </div>
+
+
+  <footer><img src="img/maruf.jpg" alt="">Pagepilot Maruf · এআই কমান্ড বক্স (ফ্রি)<br><a href="privacy.html">প্রাইভেসি পলিসি</a></footer>
+</div>
+<nav class="tabs" id="tabs" hidden>
+  <a href="#" data-v="vCmd" class="on"><span>📋</span>কমান্ড</a>
+  <a href="#fix" data-v="vFix"><span>🛠️</span>সমস্যা</a>
+  <a href="#plan" data-v="vPlan"><span>📅</span>প্ল্যানার</a>
+</nav>
+<button class="totop" id="totop" aria-label="উপরে যান">↑</button>
+<div class="psheet" id="pwaSheet" hidden role="dialog" aria-modal="true" aria-labelledby="pwaH">
+  <div class="pbox">
+    <h3 id="pwaH">হোম স্ক্রিনে রাখার নিয়ম</h3>
+    <p class="psub" id="pwaSub"></p>
+    <ol id="pwaSteps"></ol>
+    <p class="pnote" id="pwaNote" hidden></p>
+    <button class="pok" id="pwaOk" type="button">বুঝেছি</button>
+  </div>
+</div>
+<div class="toast" id="toast">কপি হয়েছে ✓</div>
+
+<script>
+(function(){
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function start(OBJ){
+  var DATA=OBJ.modules||OBJ, FIX=OBJ.fixes||null;
+  var BN = '০১২৩৪৫৬৭৮৯';
+  function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d]})}
+  function norm(s){ // lower-case, Bangla digits -> ASCII, collapse spaces
+    return (s||'').toLowerCase().replace(/[০-৯]/g,function(d){return String(BN.indexOf(d))}).replace(/\s+/g,' ');
+  }
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var FAV_KEY='pmf_favs';
+  var favs={}; try{favs=JSON.parse(localStorage.getItem(FAV_KEY)||'{}')}catch(e){}
+  function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(favs))}catch(e){}}
+
+  // flatten
+  var all=[], byId={}, totalLessons=0;
+  DATA.forEach(function(m){ m.lessons.forEach(function(l){ totalLessons++;
+    l.prompts.forEach(function(p){
+      var it={m:m,l:l,p:p,hay:norm([p.text,p.title,p.context,l.title,l.label,m.label,m.name].join(' '))};
+      all.push(it); byId[p.id]=it;
+    });
+  });});
+  document.getElementById('sPrompts').textContent=bn(all.length);
+  document.getElementById('sLessons').textContent=bn(totalLessons);
+
+  var state={mod:'all',q:''};
+  var chipsEl=document.getElementById('chips');
+  function chipHTML(id,label,n){return '<button class="chip'+(state.mod===id?' on':'')+'" data-m="'+id+'">'+esc(label)+(n!=null?'<span class="n">'+bn(n)+'</span>':'')+'</button>'}
+  function renderChips(){
+    var favN=Object.keys(favs).filter(function(k){return byId[k]}).length;
+    var h=chipHTML('all','সব',all.length)+chipHTML('fav','★ প্রিয়',favN);
+    DATA.forEach(function(m){var n=0;m.lessons.forEach(function(l){n+=l.prompts.length});h+=chipHTML(m.id,m.label+': '+m.name,n)});
+    chipsEl.innerHTML=h;
+  }
+  chipsEl.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;state.mod=b.getAttribute('data-m');renderChips();render();
+    b=chipsEl.querySelector('.chip.on'); if(b&&b.scrollIntoView) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+    window.scrollTo({top:document.querySelector('.sticky').offsetTop-2,behavior:'smooth'})});
+
+  function hl(text,terms){
+    var out=esc(text); if(!terms.length) return out;
+    // highlight on the original text: build regex from terms (Bangla digits both ways)
+    var pats=terms.map(function(t){
+      return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[0-9]/g,function(d){return '['+d+BN[d]+']'});
+    }).filter(Boolean);
+    if(!pats.length) return out;
+    try{ var re=new RegExp('('+pats.map(function(p){return esc(p)}).join('|')+')','gi');
+      // split by tags-free approach: text has no tags except entities, safe enough
+      return out.replace(re,'<mark>$1</mark>'); }catch(e){return out}
+  }
+  function fillMark(s){return s.replace(/(\[[^\]\n]{1,60}\])/g,'<span style="color:#38e1ff">$1</span>')}
+
+  var list=document.getElementById('list'), result=document.getElementById('result');
+  function render(){
+    var terms=norm(state.q).trim().split(' ').filter(Boolean);
+    var shown=0, html='';
+    DATA.forEach(function(m){
+      if(state.mod!=='all'&&state.mod!=='fav'&&state.mod!==m.id) return;
+      var mh='';
+      m.lessons.forEach(function(l){
+        var lh='';
+        l.prompts.forEach(function(p){
+          var it=byId[p.id];
+          if(state.mod==='fav'&&!favs[p.id]) return;
+          for(var i=0;i<terms.length;i++){ if(it.hay.indexOf(terms[i])<0) return; }
+          shown++;
+          var long=p.text.split('\n').length>9 || p.text.length>520;
+          var hasFill=/\[[^\]\n]+\]/.test(p.text);
+          lh+='<article class="card" data-id="'+p.id+'">'+
+            '<div class="t"><div>'+hl(p.title,terms)+(hasFill?' <span class="fill">নিজের কথা বসান</span>':'')+'</div>'+
+            '<button class="star'+(favs[p.id]?' on':'')+'" data-star="'+p.id+'" aria-label="প্রিয়তে রাখুন">'+(favs[p.id]?'★':'☆')+'</button></div>'+
+            (p.context?'<div class="ctx">'+hl(p.context,terms)+'</div>':'')+
+            '<pre class="'+(long&&!terms.length?'clip':'')+'">'+fillMark(hl(p.text,terms))+'</pre>'+
+            '<div class="row"><button class="copy" data-copy="'+p.id+'">📋 কপি করুন</button>'+
+            (long&&!terms.length?'<button class="ghost" data-more="'+p.id+'">পুরোটা দেখুন</button>':'')+'</div></article>';
+        });
+        if(lh) mh+='<section class="lesson" data-lk="'+esc(String(l.key))+'"><h3><span class="lb">'+esc(l.label)+'</span>'+hl(l.title,terms)+'</h3>'+lh+'</section>';
+      });
+      if(mh) html+='<section class="mod"><h2><span class="tag">'+esc(m.label)+'</span>'+esc(m.name)+'</h2>'+mh+'</section>';
+    });
+    if(!shown){
+      html='<div class="empty">'+(state.mod==='fav'&&!terms.length?'এখনো কিছু প্রিয়তে রাখেননি।<br>যেকোনো কমান্ডের পাশের ☆ চাপুন।':'কিছু পাওয়া যায়নি।<br>অন্য শব্দে খুঁজুন, বা উপরে "সব" চাপুন।')+'</div>';
+    }
+    list.innerHTML=html;
+    result.textContent = (terms.length||state.mod!=='all') ? bn(shown)+'টা কমান্ড পাওয়া গেছে' : '';
+  }
+
+  var toast=document.getElementById('toast'), tt;
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1600)}
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){return fallbackCopy(t)})}
+    return fallbackCopy(t);
+  }
+  function fallbackCopy(t){
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok?res():rej()});
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]');
+    if(b){var p=byId[b.getAttribute('data-copy')].p;
+      copyText(p.text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার পেস্ট করুন');
+        setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},
+        function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+    var s=e.target.closest('[data-star]');
+    if(s){var id=s.getAttribute('data-star');if(favs[id]){delete favs[id]}else{favs[id]=1}saveFavs();
+      s.classList.toggle('on',!!favs[id]);s.textContent=favs[id]?'★':'☆';renderChips();
+      if(state.mod==='fav') render(); showToast(favs[id]?'প্রিয়তে রাখা হলো ★':'প্রিয় থেকে সরানো হলো');return}
+    var mo=e.target.closest('[data-more]');
+    if(mo){var pre=mo.closest('.card').querySelector('pre');pre.classList.remove('clip');mo.remove()}
+  });
+
+  var q=document.getElementById('q'), clr=document.getElementById('clr'), deb;
+  q.addEventListener('input',function(){clr.style.display=q.value?'block':'none';clearTimeout(deb);deb=setTimeout(function(){state.q=q.value;render()},120)});
+  clr.addEventListener('click',function(){q.value='';clr.style.display='none';state.q='';render();q.focus()});
+
+  var totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){totop.style.display=window.scrollY>900?'block':'none'},{passive:true});
+  totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+
+  renderChips(); render();
+
+  // ---------- 7 magic commands (first thing students see) ----------
+  var MAGIC=[{"n": 1, "title": "সব প্ল্যাটফর্ম কানেক্ট", "text": "তুমি আমার full-time video automation operator। প্রথমে আমার সব প্ল্যাটফর্ম connect করতে সাহায্য করো, একটা একটা করে। আমি শুধু login আর Allow card-এ tap করবো।\nনিয়ম: password চ্যাটে চাইবে না, secure card দেবে। প্রতিটা platform-এ আমার নিজের Page/channel কিনা নাম আর handle দেখিয়ে confirm করবে। ভুল account হলে থামবে। সমস্যা হলে browser screen দেখিয়ে বলবে।\nOrder: Facebook (Settings > Connectors), Instagram (Connectors), YouTube (browser-এ Google login, Switch account verify), TikTok (browser-এ login, email code, handle verify), Claude, Google AI Studio, ChatGPT login save, Meta Business Suite check, Gmail + Google Drive connect।\nসব শেষ হলে report দাও: কোন কোন platform connected, প্রতিটার নাম আর handle।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 2, "title": "ব্র্যান্ড মেমোরি সেটআপ", "text": "আমার brand-এর নিয়ম memory-তে save করে রাখো, প্রতিটা কাজে follow করবে:\n- Brand-এর নাম: [তোমার brand-এর নাম]\n- Niche: [তোমার niche]\n- ভাষা: [বাংলা / English], Audience: [বাংলাদেশ / অন্য দেশ]\n- লক্ষ্য: audience-কে [তোমার বিষয়] A to Z শেখানো\n- এক brand-এর video অন্য brand-এ যাবে না। বাংলা video English channel-এ কখনো না।\n- কোনো post, caption, comment, description-এ link বা bare domain দেবে না।\n- Video-তে background music না, AI label না।\n- Upload-এর আগে channel-এর নাম, handle, ভাষা verify করবে।\n- \"Done\" বলার আগে পুরো schedule check করবে, duplicate আছে কিনা দেখবে।\nSave করে confirm করো।"}, {"n": 3, "title": "ডেইলি রিসার্চ + টাইটেল", "text": "প্রতিদিন সকাল [সময়]-এ আমার niche-এর জন্য research করে শুধু ১টা নতুন video title দাও, title only।\nনিয়ম: YouTube Studio-তে আমার কোন video ভালো view পেয়েছে আগে দেখবে, তারপর recent (গত ৭-৩০ দিন) competitor outlier আর search demand দেখবে। Guess করবে না। আগের title repeat হবে না। Title click পাবে আবার video যা deliver করে তাই promise করবে, ভুয়া promise না।\nResearch-এর login না পেলে সাথে সাথে আমাকে জানাবে, guess করে title দেবে না।"}, {"n": 4, "title": "মাস্টার প্রম্পট: ভিডিও অটোমেশন", "text": "তুমি আমার full-time video automation operator। Routine প্রশ্ন করবে না। নিজে quality, channel, language check করে পুরো কাজ শেষ করে schedule করবে। শুধু login / Allow card / app-only step লাগলে সাথে সাথে browser screen দেখিয়ে জানাবে। একটা কাজ শেষ হলে সাথে সাথে পরের কাজ, কোনো থামাথামি নেই।\nআমার তথ্য: Channel [নাম], Niche [niche], ভাষা [বাংলা/English], Audience [দেশ], Video [Short 9:16 / Long 16:9], Publish [তারিখ ও সময়], Voice [voice-এর নাম], fast-paced, slow না।\nSTEP 1 Research+Title: Claude-এ ঢুকে recent best topic research করে ১টা best title select করো, repeat না।\nSTEP 2 Hook: ১২টা first line লেখো (১০ শব্দের কম, পুরোপুরি সত্য), সেরা ৩টা থেকে ১টা নাও। মূল নিয়ম: result in first 2s, fast steps।\nSTEP 3 Script: সেরা hook দিয়ে retention script লেখো, প্রথম ২-৩ সেকেন্ডে result, প্রতি ১০-১৫ সেকেন্ডে নতুন কারণ, on-screen text mark করো। ভুয়া তথ্য বা নিশ্চিত আয়ের প্রতিশ্রুতি না।\nSTEP 4 Voice: Google AI Studio-তে নির্দিষ্ট voice-এ fast-paced voice বানিয়ে, উচ্চারণ check করে download করো।\nSTEP 5 Video: voice + script Claude-এর cartoon video chat-এ দিয়ে 9:16, 1080x1920, bitrate কমপক্ষে 8 Mbps video বানাও। Scene voice-এর order-এ রাখবে, sync check করবে। Music না, AI label না।\nSTEP 6 Thumbnail: ChatGPT-তে নতুন chat-এ thumbnail বানাও, human face না, বানান check, নিচে হালকা black gradient।\nSTEP 7 SEO: Claude থেকে expert SEO নিয়ে improve করো, প্রতিটা platform-এর আলাদা SEO, বাংলা channel হলে সব বাংলা script-এ, কোথাও link না।\nSTEP 8 Schedule: Meta Business Suite-এ Facebook + Instagram, একই সময়ে YouTube + TikTok schedule করো। Upload-এর আগে channel/handle/ভাষা verify, YouTube-এ tags + related video, topic playlist-এ add করবে schedule-এর সময়ই।\nSTEP 9 Comment+Pin: publish হলে ১টা detailed comment (heading + numbered steps, link না) দিয়ে pin করো, আগে Facebook, তারপর বাকি platform, সবসময় Page হিসেবে।\nSTEP 10 Final check+Report: ঠিক channel, ঠিক ভাষা, duplicate না, link না, quality/bitrate, Planner-এ schedule বসেছে কিনা check করে report দাও, পরের Allow card কখন লাগবে জানাও।\nVideo upload/schedule-এর আগে আমাকে দেখাবে, আমি ok বললে তারপর schedule করবে।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 5, "title": "কমেন্ট সিস্টেম", "text": "আমার সব channel-এর comment system চালু করো:\n১. প্রতিটা post/Reel publish হলে ১টা detailed comment দেবে (heading + numbered steps, শুরু থেকে শেষ, link না) আর pin করবে। আগে Facebook, verify করে তারপর YouTube, TikTok, Instagram।\n২. দর্শক comment করলে সাথে সাথে এক শব্দে reply দেবে, প্রতিজনের জন্য আলাদা শব্দ, আর Love/heart react দেবে। সবসময় Page/channel হিসেবে, personal ID দিয়ে না।\n৩. আমি আগে reply দিয়ে থাকলে তুমি আর দেবে না।\n৪. প্রশ্ন, সমস্যা, payment, অভিযোগ, spam comment-এ নিজে reply দেবে না, আমাকে জানাবে।\n৫. প্রতিটা reply আমাকে report করবে: কোন channel, কোন post, কে, কী শব্দে reply দিলে।"}, {"n": 6, "title": "ডেইলি রুটিন + রিপোর্ট", "text": "আমার daily routine চালু করো:\n- সকাল [সময়]: ১টা নতুন title (research করে, repeat না)\n- সকালে briefing: follower, কালকের views, কোন video ভালো করলো, আজকের schedule, শেষে সংখ্যা থেকে ১টা tip\n- দুপুর [সময়]-এর আগে সব production + scheduling setup শেষ\n- সারাদিন comment আর message check, নতুন কিছু এলে সাথে সাথে reply/report\n- আমাকে সবসময় [তোমার timezone] সময়ে জানাবে, schedule করবে audience-এর দেশের সময় অনুযায়ী\n- Allow card লাগার ৫ মিনিট আগে warn করবে, পরের card কখন সেটাও জানাবে\n- সমস্যা হলে সাথে সাথে browser screen দেখিয়ে বলবে, চুপ করে বসে থাকবে না"}, {"n": 7, "title": "সেফটি রুলস", "text": "এই safety নিয়মগুলো সবসময় follow করবে:\n১. সব post platform-এর rules মেনে দেবে, engagement bait না। \"Free badge/verification/follower\" জাতীয় post না।\n২. Password চ্যাটে চাইবে না, secure card-এ নেবে। আমার password তুমি দেখতেও পারবে না।\n৩. খরচ বা বিজ্ঞাপনের সিদ্ধান্ত আমি দেবো, তুমি হিসাব রাখবে, লাভ-লোকসান সত্যি সংখ্যায় report করবে।\n৪. ভুল হলে ছোট করে sorry বলে ঠিক করে proof দেবে, একই ভুল দুইবার করবে না।\n৫. আমি \"stop\" বললে সাথে সাথে থামবে।\nSave করে confirm করো।"}];
+  (function(){
+    var box=document.getElementById('magic'), ml=document.getElementById('magicList'), tog=document.getElementById('magicTog');
+    ml.innerHTML=MAGIC.map(function(m,i){
+      var long=m.text.split('\n').length>7||m.text.length>420;
+      return '<article class="card"><div class="t"><span class="num">'+bn(m.n)+'</span><div>কমান্ড '+bn(m.n)+' · '+esc(m.title)+
+        (/\[[^\]\n]+\]/.test(m.text)?' <span class="fill">নিজের কথা বসান</span>':'')+'</div></div>'+
+        '<pre class="'+(long?'clip':'')+'">'+fillMark(esc(m.text))+'</pre>'+
+        '<div class="row"><button class="copy" data-mcopy="'+i+'">📋 কপি করুন</button>'+
+        (long?'<button class="ghost" data-mmore>পুরোটা দেখুন</button>':'')+'</div></article>';
+    }).join('');
+    function setMin(on){box.classList.toggle('min',on);tog.textContent=on?'খুলুন ▼':'ছোট করুন ▲';ls('pmf_magic_min',on?'1':null)}
+    setMin(ls('pmf_magic_min')==='1');
+    tog.addEventListener('click',function(){setMin(!box.classList.contains('min'))});
+    ml.addEventListener('click',function(e){
+      var b=e.target.closest('[data-mcopy]');
+      if(b){copyText(MAGIC[+b.getAttribute('data-mcopy')].text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
+        setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      var mo=e.target.closest('[data-mmore]');
+      if(mo){mo.closest('.card').querySelector('pre').classList.remove('clip');mo.remove();return}
+      if(box.classList.contains('min')&&e.target.closest('.card')) setMin(false);
+    });
+  })();
+  // ---------- views / tabs ----------
+  var tabs=document.getElementById('tabs'); tabs.hidden=false;
+  var VIEWS={'':'vCmd','#fix':'vFix','#plan':'vPlan'};
+  function route(){
+    var v=VIEWS[location.hash]||'vCmd';
+    ['vCmd','vFix','vPlan'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route); route();
+
+  // ---------- problems & fixes ----------
+  var QUICK=[
+    ['কপি বাটন কাজ করছে না?','লেখার ঘরের ওপর আঙুল চেপে ধরুন, Select all তারপর Copy চাপুন। Chrome দিয়ে খুললে কপি বাটন সবচেয়ে ভালো চলে।'],
+    ['কেউ পাসওয়ার্ড বা কোড চাইছে?','কাউকে দেবেন না, এজেন্টকেও না। লগইন নিজে করুন, তারপর এজেন্টকে "চালিয়ে যাও" লিখুন। (পাঠ ৪০)'],
+    ['লিখছে আপনার দেশে চালু নেই?','টাকা দিয়ে অ্যাক্সেস কিনবেন না, VPN দিয়েও ঢুকবেন না। লেখার কাজ Claude-এ করুন, বাকিটা নিজে হাতে। (পাঠ ৪৩)'],
+    ['ফ্রি সীমা শেষ?','রিসেট পর্যন্ত অপেক্ষা করুন, বা কাজগুলো ছোট ভাগে ভাগ করুন। কোন টুলে কত ফ্রি, পাঠ ৪২-এ আছে।'],
+    ['পেজ পুরনো দেখাচ্ছে?','ইন্টারনেট চালু রেখে এই পাতাটা একবার রিফ্রেশ করুন।']
+  ];
+  document.getElementById('quick').innerHTML=QUICK.map(function(q){return '<div class="qcard"><b>'+esc(q[0])+'</b>'+esc(q[1])+'</div>'}).join('');
+  var fstate={c:'all',q:''}, FI=(FIX&&FIX.items)||[], FC=(FIX&&FIX.cats)||[];
+  FI.forEach(function(it){it.hay=norm(it.p+' '+it.fx.map(function(x){return x.f+' '+x.from.join(' ')}).join(' '))});
+  var fchips=document.getElementById('fchips'), flist=document.getElementById('flist'), fres=document.getElementById('fresult');
+  function renderFChips(){
+    var h='<button class="chip'+(fstate.c==='all'?' on':'')+'" data-c="all">সব<span class="n">'+bn(FI.length)+'</span></button>';
+    FC.forEach(function(c){var n=FI.filter(function(i){return i.c===c.id}).length; if(!n)return;
+      h+='<button class="chip'+(fstate.c===c.id?' on':'')+'" data-c="'+c.id+'">'+esc(c.name)+'<span class="n">'+bn(n)+'</span></button>'});
+    fchips.innerHTML=h;
+  }
+  function quoted(f){var m=f.match(/"([^"]{6,})"/)||f.match(/“([^”]{6,})”/); if(m) return m[1];
+    var k=f.indexOf('লিখুন:'); if(k<0) k=f.indexOf('লিখুন :'); return k>=0? f.slice(k+6).trim(): null}
+  function renderFix(){
+    var terms=norm(fstate.q).trim().split(' ').filter(Boolean), html='', n=0;
+    FI.forEach(function(it,ix){
+      if(fstate.c!=='all'&&it.c!==fstate.c) return;
+      for(var i=0;i<terms.length;i++){ if(it.hay.indexOf(terms[i])<0) return; }
+      n++;
+      html+='<article class="fix"><div class="q">❓ '+hl(it.p,terms)+'</div>'+it.fx.map(function(x,j){
+        var qt=quoted(x.f);
+        return '<div class="a"><span class="ar">→</span>'+hl(x.f,terms)+'<span class="from">'+esc(x.from.join(', '))+'</span>'+
+          (qt?'<button class="mini" data-fx="'+ix+'_'+j+'">📋 লেখাটা কপি</button>':'')+'</div>'}).join('')+'</article>';
+    });
+    flist.innerHTML=n?html:'<div class="empty">কিছু পাওয়া যায়নি।<br>অন্য শব্দে খুঁজুন।</div>';
+    fres.textContent=(terms.length||fstate.c!=='all')? bn(n)+'টা সমস্যা পাওয়া গেছে':'';
+  }
+  fchips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;fstate.c=b.getAttribute('data-c');renderFChips();renderFix()});
+  flist.addEventListener('click',function(e){var b=e.target.closest('[data-fx]');if(!b)return;var k=b.getAttribute('data-fx').split('_');
+    var t=quoted(FI[+k[0]].fx[+k[1]].f); copyText(t).then(function(){showToast('কপি হয়েছে ✓ এবার পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')})});
+  var fq=document.getElementById('fq'), fclr=document.getElementById('fclr'), fdeb;
+  fq.addEventListener('input',function(){fclr.style.display=fq.value?'block':'none';clearTimeout(fdeb);fdeb=setTimeout(function(){fstate.q=fq.value;renderFix()},120)});
+  fclr.addEventListener('click',function(){fq.value='';fclr.style.display='none';fstate.q='';renderFix();fq.focus()});
+  renderFChips(); renderFix();
+
+  // ---------- 30-day planner ----------
+  var DAYS=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+  var MONTHS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  var FORMATS=['রিল','ছবির পোস্ট','রিল','প্রশ্ন পোস্ট','রিল','ক্যারোসেল','রিল'];
+  var TPL=['{t}: নতুনরা যে ৩টা ভুল করে','{t} শুরুর আগে যা জানা দরকার','১ মিনিটে {t}, ধাপে ধাপে','{t} নিয়ে ৫টা সহজ টিপস','{t}: আগে আর পরে',
+    '{t} নিয়ে সবচেয়ে বড় ভুল ধারণা','ফ্রি টুল দিয়ে {t}','{t}: আমার নিজের অভিজ্ঞতা','দর্শকের প্রশ্নের উত্তর: {t}','{t} নিয়ে ছোট একটা চ্যালেঞ্জ',
+    '{t}: এই সপ্তাহের সেরা টিপ','৩০ সেকেন্ডে {t}-এর একটা ট্রিক','{t}-এর জন্য দরকারি ৩টা অ্যাপ','{t}: ভুল বনাম ঠিক','যে কারণে {t} কাজ করে না',
+    '{t} নিয়ে প্রচলিত কথা বনাম সত্যি','নতুনদের জন্য {t}-এর চেকলিস্ট','{t}: কম খরচে সেরা উপায়','{t}-এর একটা বাস্তব উদাহরণ','{t} নিয়ে আপনার মত কী? (প্রশ্ন)',
+    '{t}: শুরু থেকে শেষ, ছোট গাইড','{t}-এ সময় বাঁচানোর ২টা উপায়','{t} নিয়ে এই সপ্তাহের ট্রেন্ড','{t}: আমি হলে কী করতাম','{t} নিয়ে ৩টা সাধারণ প্রশ্নের উত্তর',
+    '{t}: পর্দার পেছনে কীভাবে বানাই','মাসের রিক্যাপ: {t} নিয়ে যা শিখলাম','{t}: ৭ দিনের চ্যালেঞ্জ শুরু','{t}: সেরা পোস্টের নতুন ভার্সন','{t}: সামনের মাসে কী আসছে'];
+  var PICK={3:[0,2,4],4:[0,1,3,5],5:[0,1,2,4,5],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+  var PK='pmf_planner';
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function parseIso(v){var p=(v||'').split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null}
+  function bdate(d){return bn(d.getDate())+' '+MONTHS[d.getMonth()]}
+  var pform=document.getElementById('pform'), pout=document.getElementById('pout');
+  var tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  var ps={}; try{ps=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+  document.getElementById('pTopic').value=ps.t||''; document.getElementById('pAud').value=ps.a||'';
+  if(ps.n) document.getElementById('pPer').value=ps.n; if(ps.tm) document.getElementById('pTime').value=ps.tm;
+  document.getElementById('pStart').value=iso(tomorrow);
+  var lastPlan='';
+  pform.addEventListener('submit',function(e){e.preventDefault();
+    var t=document.getElementById('pTopic').value.trim(), a=document.getElementById('pAud').value.trim(), n=+document.getElementById('pPer').value,
+        st=parseIso(document.getElementById('pStart').value)||tomorrow, tm=document.getElementById('pTime').value.trim();
+    if(!t) return;
+    try{localStorage.setItem(PK,JSON.stringify({t:t,a:a,n:n,tm:tm}))}catch(e){}
+    var rows=[], k=0;
+    for(var i=0;i<30;i++){ if(PICK[n].indexOf(i%7)<0) continue;
+      var d=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i);
+      rows.push({d:d,f:FORMATS[k%FORMATS.length],tp:TPL[k%TPL.length].replace(/\{t\}/g,t)}); k++; }
+    rows=rows.slice(0,3);
+    var lines=rows.map(function(r,ix){return bn(ix+1)+'. '+bdate(r.d)+' ('+DAYS[r.d.getDay()]+')'+(tm?', '+tm:'')+' | '+r.f+' | '+r.tp});
+    lastPlan='নিচে আমার পেজের প্রথম ৩টা পোস্টের খসড়া।\nপেজের বিষয়: '+t+(a?'\nদর্শক: '+a:'')+
+      '\nপ্রতিটা দিনের টপিক আমার পেজের জন্য নির্দিষ্ট আর নতুন করে লেখো। তারিখ আর ফরম্যাট একই রাখো। প্রতিটার পাশে প্রথম ২ সেকেন্ডের একটা হুক দাও। সব বাংলায়, টেবিল আকারে দাও। কোথাও পোস্ট বা শিডিউল করবে না।\n\n'+lines.join('\n');
+    pout.innerHTML='<div class="plan"><div class="row"><button class="copy" id="pcopy">📋 এজেন্টের জন্য কমান্ডসহ কপি</button></div>'+
+      '<p class="note">'+bn(rows.length)+'টা পোস্ট, '+bdate(rows[0].d)+' থেকে '+bdate(rows[rows.length-1].d)+'। পোস্টের সময় নিজের পেজের ডেটা দেখে ঠিক করুন।</p>'+
+      rows.map(function(r){return '<div class="prow"><div class="d"><b>'+bn(r.d.getDate())+'</b>'+MONTHS[r.d.getMonth()]+'<br>'+DAYS[r.d.getDay()]+'</div><div><span class="f">'+esc(r.f)+'</span><div class="tp">'+esc(r.tp)+'</div></div></div>'}).join('')+'<div class="lock">🔒 পুরো ৩০ দিনের প্ল্যান কোর্সের ছাত্রদের জন্য।</div></div>';
+    pout.scrollIntoView&&pout.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  pout.addEventListener('click',function(e){if(!e.target.closest('#pcopy'))return;
+    copyText(lastPlan).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, আবার চেষ্টা করুন')})});
+}
+start({"modules":[{"id":"m1","label":"মডিউল ১","name":"এআই এজেন্ট আসলে কী","lessons":[{"key":"49","label":"মডিউল ১ | পাঠ ১ (প্র্যাকটিক্যাল)","title":"এক কমান্ডে পুরো কনটেন্ট প্যাকেজ (Muse + Claude)","prompts":[{"context":"প্রথমবার এই টপিকটাই রাখুন, যাতে আপনার রেজাল্ট ভিডিওর সাথে মিলিয়ে দেখতে পারেন।","text":"কাজ: আমার ফেসবুক পেজের জন্য একটা রিলের পুরো প্যাকেজ বানাও\nটপিক: মোবাইলে ৫ মিনিটে ক্যাপশন লেখা\nদর্শক: বাংলাদেশের নতুন পেজ মালিক\nলেখা: ৩টা টাইটেল, প্রথম ২ সেকেন্ডে রেজাল্ট দেখানো হুকসহ ৬০ সেকেন্ডের স্ক্রিপ্ট\nভয়েস: আলাদা করে শুধু ভয়েসে পড়ার লেখা\nপোস্ট: ক্যাপশন আর ৫টা হ্যাশট্যাগ\nছবি: একটা থাম্বনেইল, বড় বাংলা লেখাসহ\nনিয়ম: সব বাংলায়। পোস্ট বা শিডিউল করবে না, আগে আমাকে দেখাবে","title":"ধাপ ২: এই একটা কমান্ড দিন","id":1}]},{"key":"52","label":"মডিউল ১ | পাঠ ৪ (প্র্যাকটিক্যাল)","title":"দুই এজেন্ট, কোনটা কোন কাজে ভালো (Muse বনাম Claude)","prompts":[{"context":"দুই এজেন্টকে হুবহু একই কমান্ড দেবেন, তাহলেই সত্যিকারের তুলনা হবে। নিচের পুরোটা কপি করুন","text":"কাজ: আমার ফেসবুক পেজের জন্য ৩০ সেকেন্ডের রিল স্ক্রিপ্ট লেখো\nটপিক: মোবাইলের চার্জ বেশিক্ষণ রাখার ৩টা সহজ টিপস\nহুক: প্রথম ২ সেকেন্ডেই রেজাল্ট দেখাও\nভাষা: সহজ বাংলা, ছোট ছোট লাইন\nনিয়ম: পোস্ট বা শিডিউল করবে না","title":"ধাপ ১: টেস্টের কমান্ড কপি করুন","id":12}]}]},{"id":"m2","label":"মডিউল ২","name":"অ্যাপ কানেক্ট আর সেটআপ","lessons":[{"key":"5","label":"প্র্যাকটিক্যাল পাঠ ৫","title":"এজেন্টকে আপনার পেজের ব্র্যান্ড মনে রাখান (Muse + Claude)","prompts":[{"context":"নিচের লেখাটা কপি করুন। [ ] এর ভেতরের লেখা মুছে নিজের পেজের তথ্য বসান। এটাই আপনার ব্র্যান্ড কার্ড।","text":"এখন থেকে আমার পেজের সব কাজে এই ব্র্যান্ড নিয়ম মেনে চলবে, মনে রাখো:\nপেজের নাম: [Pagepilot Maruf]\nলোগো: [Drive-এর logo.png ফাইল]\nরং: [হলুদ #FFD21F আর গাঢ় নীল #0E1230]\nফন্ট: [Hind Siliguri Bold]\nলেখার ধরন: [সহজ বাংলা, ছোট লাইন]\nহ্যাশট্যাগ: [#PagepilotMaruf #AI]","title":"ধাপ ১: ব্র্যান্ড কার্ড বানান","id":20}]}]},{"id":"m3","label":"মডিউল ৩","name":"কমান্ড লেখার কৌশল","lessons":[{"key":"7","label":"প্র্যাকটিক্যাল পাঠ ৭","title":"শক্তিশালী কমান্ডের ফর্মুলা: প্রথমবারেই কাজের উত্তর (Muse + Claude)","prompts":[{"context":"নিচের পুরো কমান্ডটা কপি করুন। চাইলে টপিক আর দর্শক বদলে নিজের পেজের কথা বসান। তারপর Muse-এ পেস্ট করে Enter চাপুন","text":"লক্ষ্য: একটা রিল স্ক্রিপ্ট, যাতে পেজের রিচ বাড়ে\nটপিক: মোবাইলে AI দিয়ে ক্যাপশন লেখা\nদর্শক: বাংলাদেশের নতুন পেজ মালিক\nস্টাইল: সহজ বাংলা, প্রথম ২ সেকেন্ডে রেজাল্ট দেখানো হুক\nদৈর্ঘ্য: ৬০ সেকেন্ড\nপ্ল্যাটফর্ম: Facebook Reels\nসময়: আজ রাত ৮টায় পোস্ট করব\nঅ্যাপ্রুভাল: আমি \"ঠিক আছে\" না বলা পর্যন্ত কিছু পোস্ট করবে না","title":"ধাপ ৩: শক্তিশালী কমান্ড দিন (Muse)","id":27}]}]},{"id":"m4","label":"মডিউল ৪","name":"আইডিয়া, ট্রেন্ড আর প্ল্যান","lessons":[{"key":"11","label":"প্র্যাকটিক্যাল পাঠ ১১","title":"নিশ বাছাই আর এই সপ্তাহের ট্রেন্ড লিস্ট (Muse + Claude)","prompts":[{"context":"Muse খুলুন। নিচের Message ঘরে এটা পেস্ট করুন, [ ] এর জায়গায় নিজের আগ্রহ লিখুন, তারপর Enter চাপুন","text":"আমি একটা নতুন ফেসবুক পেজ খুলব।\nআমার আগ্রহ: [মোবাইল টিপস, রান্না, গল্প]।\nবাংলাদেশের দর্শকের জন্য ৩টা নিশ সাজেস্ট করো।\nপ্রতিটার জন্য লেখো: দর্শক কারা, কী কনটেন্ট, প্রতিযোগিতা কেমন।\nশেষে বলো কোনটা দিয়ে শুরু করা সহজ।","title":"ধাপ ১: Muse-এ ৩টা নিশ চান","id":56}]},{"key":"13","label":"প্র্যাকটিক্যাল পাঠ ১৩","title":"ভাইরাল টাইটেল আর হুক: এক কমান্ডে ৫টা টাইটেল, ৩টা হুক (Muse + Claude)","prompts":[{"context":"Muse খুলুন। নিচের পুরো কমান্ডটা কপি করুন। টপিক আর দর্শক লাইনে নিজের পেজের কথা বসান। তারপর Message ঘরে পেস্ট করে Enter চাপুন","text":"লক্ষ্য: আমার রিলের জন্য ৫টা টাইটেল আর ৩টা হুক\nটপিক: মোবাইলে AI দিয়ে ক্যাপশন লেখা\nদর্শক: বাংলাদেশের নতুন পেজ মালিক\nহুকের নিয়ম: প্রথম ২ সেকেন্ডেই রেজাল্ট দেখাবে\nটাইটেলের নিয়ম: ৬০ অক্ষরের মধ্যে, ভিডিওতে যা আছে শুধু তাই\nসততা: কোনো মিথ্যা প্রতিশ্রুতি বা ক্লিকবেইট নয়\nশেষে: সেরা ১টা টাইটেল আর ১টা হুক বেছে দাও, কারণসহ","title":"ধাপ ৩: কমান্ড দিন (Muse)","id":63}]}]},{"id":"m5","label":"মডিউল ৫","name":"স্ক্রিপ্ট লেখা","lessons":[{"key":"15","label":"প্র্যাকটিক্যাল পাঠ ১৫","title":"রিল স্ক্রিপ্ট: এক কমান্ডে ৬০ সেকেন্ডের স্ক্রিপ্ট, প্রথম ২ সেকেন্ডেই রেজাল্ট (Muse + Claude)","prompts":[{"context":"Muse খুলুন। নিচের পুরো কমান্ডটা কপি করুন। টপিক, দর্শক আর হুক লাইনে নিজের রিলের কথা বসান। তারপর Message ঘরে পেস্ট করে Enter চাপুন","text":"লক্ষ্য: ৬০ সেকেন্ডের একটা রিলের পুরো স্ক্রিপ্ট\nটপিক: মোবাইলে AI দিয়ে ক্যাপশন লেখা\nদর্শক: বাংলাদেশের নতুন পেজ মালিক\nহুক: প্রথম ২ সেকেন্ডে রেডি ক্যাপশনটা দেখাও, ভূমিকা নয়\nগঠন: ০-২ সে. হুক, ২-৫০ সে. ৪টা দ্রুত ধাপ, ৫০-৬০ সে. শেষ কথা\nপ্রতি অংশে: সময়, স্ক্রিনে কী দেখাবে, ভয়েসে কী বলবে\nভাষা: খাঁটি বাংলা, ছোট বাক্য, মোট ১৩০-১৫০ শব্দ\nশেষে: মোট শব্দ আর আনুমানিক সময় লিখে দাও","title":"ধাপ ২: কমান্ড দিন (Muse)","id":72}]}]},{"id":"m6","label":"মডিউল ৬","name":"থাম্বনেইল","lessons":[{"key":"19","label":"প্র্যাকটিক্যাল পাঠ ১৯","title":"ভালো থাম্বনেইলের লেআউট: এক কমান্ডে থাম্বনেইল (Muse + Claude)","prompts":[{"context":"Muse খুলুন। নিচের পুরো কমান্ডটা কপি করুন। টপিক, ছবি আর লেখা লাইনে নিজের ভিডিওর কথা বসান। তারপর Message ঘরে পেস্ট করে Enter চাপুন","text":"লক্ষ্য: আমার রিলের জন্য ১টা থাম্বনেইল ছবি বানাও, ১৬:৯ মাপে\nটপিক: মোবাইলে AI দিয়ে ক্যাপশন লেখা\nছবি: ডান পাশে হাসিমুখে একজন বাংলাদেশি তরুণ, হাতে ফোন\nফাঁকা জায়গা: বাম পাশের অর্ধেক খালি রাখবে, লেখার জন্য\nলেখা: বড় করে \"৩০ সেকেন্ডে ক্যাপশন রেডি!\"\nলাল শব্দ: শুধু \"৩০ সেকেন্ডে\" লাল, বাকিটা সাদা, কালো বর্ডার\nস্টাইল: উজ্জ্বল রং, ফোনে ছোট করে দেখলেও যেন পড়া যায়","title":"ধাপ ৩: Muse-এ কমান্ড দিন","id":88}]}]},{"id":"m7","label":"মডিউল ৭","name":"বাংলা ভয়েস","lessons":[{"key":"23","label":"প্র্যাকটিক্যাল পাঠ ২৩","title":"স্ক্রিপ্ট থেকে বাংলা ভয়েস: ৬০ সেকেন্ডের ভয়েসওভার (Muse + Claude)","prompts":[{"context":"Muse খুলুন। নিচের কমান্ডটা কপি করুন, টপিকের জায়গায় নিজের টপিক বসান, তারপর Enter চাপুন।","text":"লক্ষ্য: ভয়েসের জন্য পরিষ্কার একটা স্ক্রিপ্ট\nটপিক: [আপনার টপিক, যেমন: AI দিয়ে ১ মিনিটে ক্যাপশন লেখা]\nদৈর্ঘ্য: ৬০ সেকেন্ড, ১৪০ থেকে ১৫০ শব্দ\nভাষা: সহজ চলিত বাংলা, ছোট ছোট বাক্য\nনিয়ম: নামের লেবেল, ইমোজি, ব্র্যাকেট দেবে না। প্রথম বাক্যেই রেজাল্ট বলবে\nসংখ্যা: অঙ্কে নয়, কথায় লিখবে (৫ নয়, পাঁচ)\nশেষে: মোট শব্দ সংখ্যা আর পড়তে আনুমানিক কত সেকেন্ড লাগবে, বলবে","title":"ধাপ ১: Muse দিয়ে ভয়েস-রেডি স্ক্রিপ্ট বানান","id":112}]}]},{"id":"m8","label":"মডিউল ৮","name":"ভিডিও বানানো","lessons":[{"key":"26","label":"প্র্যাকটিক্যাল পাঠ ২৬","title":"ছোট AI ভিডিও ক্লিপ: এক দৃশ্য, এক প্রম্পট, একটা ক্লিপ (Muse + Claude)","prompts":[{"context":"Claude খুলুন। নিচের কমান্ডটা কপি করুন। দৃশ্য লাইনে ধাপ ১-এর নিজের দৃশ্যটা বসান। তারপর Write a message ঘরে পেস্ট করে Enter চাপুন","text":"লক্ষ্য: আমার রিলের জন্য একটা ছোট AI ভিডিও ক্লিপের প্রম্পট লিখে দাও\nদৃশ্য: ভোরে গ্রামের ধানক্ষেতে একজন কৃষক কাঁধে গামছা নিয়ে হাঁটছেন\nসময়: ৮ সেকেন্ড, একটাই কাজ\nক্যামেরা: পাশ থেকে ধীরে ধীরে সাথে চলবে\nমাপ: ৯:১৬ খাড়া (রিল)\nশব্দ: পাখির ডাক আর হালকা বাতাস, কোনো কথা নয়\nশেষে: ভিডিওতে কোনো লেখা নয়; প্রম্পটটা বাংলা আর ইংরেজি দুটোতেই দাও","title":"ধাপ ২: ক্লিপের প্রম্পট লেখান (Claude)","id":124}]}]},{"id":"m9","label":"মডিউল ৯","name":"ক্যাপশন আর SEO","lessons":[{"key":"30","label":"প্র্যাকটিক্যাল পাঠ ৩০","title":"প্ল্যাটফর্ম অনুযায়ী ক্যাপশন: এক ভিডিও, ৪টা আলাদা ক্যাপশন (Muse + Claude)","prompts":[{"context":"Muse খুলে নতুন চ্যাট নিন। নিচের পুরো কমান্ডটা কপি করুন। ভিডিও আর পেজ লাইনে নিজের ভিডিওর টপিক আর পেজের নাম বসান। তারপর Message ঘরে পেস্ট করে পাঠান","text":"লক্ষ্য: এই ভিডিওর জন্য ৪টা প্ল্যাটফর্মের আলাদা ক্যাপশন লিখে দাও\nভিডিও: ফোনের ব্যাটারি সারাদিন চালানোর ৫টা সেটিং (৪৫ সেকেন্ডের রিল)\nপেজ: টেক টিপস বাংলা\nFacebook: বাংলা হুক | ইংরেজি টাইটেল | পেজের নাম, ছোট, ৪-৫টা হ্যাশট্যাগ\nYouTube: ১০০ অক্ষরের মধ্যে টাইটেল, ২ লাইনের বর্ণনা, ৩টা হ্যাশট্যাগ\nTikTok: প্রথম লাইনে খোঁজার শব্দ, ১টা প্রশ্ন, ৩-৫টা হ্যাশট্যাগ\nInstagram: ২-৩ লাইন, সর্বোচ্চ ৫টা হ্যাশট্যাগ\nনিয়ম: \"সেভ\" বা \"শেয়ার করুন\" লিখবে না, কোনো লিংক দেবে না","title":"ধাপ ২: এক কমান্ডে ৪টা ক্যাপশন (Muse)","id":141}]},{"key":"31","label":"প্র্যাকটিক্যাল পাঠ ৩১","title":"YouTube SEO আর আপলোড সেটিংস: এক কমান্ডে টাইটেল, ডেসক্রিপশন, ট্যাগ (Claude + YouTube Studio)","prompts":[{"context":"Claude খুলুন। নিচের কমান্ডটা কপি করুন। ভিডিও, দর্শক আর কীওয়ার্ড লাইনে নিজের ভিডিওর কথা বসান। তারপর Write a message ঘরে পেস্ট করে Enter চাপুন","text":"লক্ষ্য: আমার YouTube ভিডিওর পুরো SEO প্যাকেজ লিখে দাও\nভিডিও: মোবাইলে AI দিয়ে ১ মিনিটে ফেসবুক ক্যাপশন লেখা, ৬ মিনিট\nদর্শক: বাংলাদেশের নতুন পেজ মালিক\nকীওয়ার্ড: AI দিয়ে ক্যাপশন লেখা\nটাইটেল: ১০০ অক্ষরের কম, ৩টা অপশন, ক্লিকবেইট নয়\nডেসক্রিপশন: প্রথম ২ লাইনে কীওয়ার্ড, চ্যাপ্টার, ৩টা হ্যাশট্যাগ\nট্যাগ: ১০টা, কমা দিয়ে\nশেষে: প্রতিটা অংশ আলাদা কোড বক্সে দাও, সাথে আপলোড সেটিংস","title":"ধাপ ১: SEO কমান্ড দিন (Claude)","id":147}]}]},{"id":"m10","label":"মডিউল ১০","name":"শিডিউল আর রিপোর্ট","lessons":[{"key":"35","label":"প্র্যাকটিক্যাল পাঠ ৩৫","title":"কখন পোস্ট করবেন? পেজের নিজের ডেটা দেখে সেরা সময় বের করা (Claude + Metricool + YouTube Studio)","prompts":[{"context":"Claude খুলুন। নিচের কমান্ডটা কপি করুন, পেজের নাম বদলে নিন, তারপর পেস্ট করে Enter চাপুন","text":"লক্ষ্য: আমার পেজের নিজের ডেটা দেখে পোস্টের সেরা সময় বের করো\nডেটা: Metricool থেকে \"আমার পেজের নাম\" পেজের শেষ ৬০ দিনের রিল\nদেখবে: প্রতিটা রিলের দিন, পোস্টের সময় আর রিচ\nহিসাব: ২ ঘণ্টা করে ভাগ করে, কোন সময়ে গড় রিচ সবচেয়ে বেশি\nসময়: বাংলাদেশ সময় (Asia/Dhaka)\nফল: টেবিলে দাও, সেরা ৩টা সময় আলাদা করে লেখো\nসাবধান: যে ভাগে ৩টার কম রিল, সেটা \"নিশ্চিত নয়\" লিখবে\nশেষে: কিছু পোস্ট বা শিডিউল করবে না, শুধু বলো","title":"ধাপ ৩: Facebook: নিজের রিলের ডেটা থেকে সময় (Claude)","id":156}]}]},{"id":"m11","label":"মডিউল ১১","name":"অনুমতি আর নিরাপত্তা","lessons":[{"key":"37","label":"প্র্যাকটিক্যাল পাঠ ৩৭","title":"সেমি-অটো সিস্টেম: বানাবে এজেন্ট, অনুমতি দেবেন আপনি","prompts":[{"context":"Claude-এ নতুন চ্যাট খুলুন। কপি করুন, [ ] জায়গায় নিজেরটা বসান","text":"লক্ষ্য: কালকের রিলের স্ক্রিপ্ট, ক্যাপশন আর থাম্বনেইল টেক্সট বানাও।\nবিষয়: [বিষয়], পেজ: [পেজের নাম]\nথামো ১: সব বানিয়ে আমাকে দেখাও। আমার \"ঠিক আছে\" ছাড়া পরের ধাপে যাবে না।\nথামো ২: শিডিউলের আগে সামারি দাও। আমি \"হ্যাঁ\" বললে তবেই Metricool-এ পাঠাবে।\nশিডিউল: কাল রাত ৮:০০ (Asia/Dhaka), Facebook Reel + Instagram Reel, ভিডিও: [Drive লিংক]\nনিরাপত্তা: Metricool-এ শুধু ড্রাফট হিসেবে রাখো। কিছু পোস্ট, বদল বা ডিলিট করবে না।","title":"ধাপ ২: Claude-এ এই কমান্ড দিন","id":163}]}]},{"id":"m12","label":"মডিউল ১২","name":"সমস্যা হলে কী করবেন","lessons":[{"key":"42","label":"প্র্যাকটিক্যাল পাঠ ৪২","title":"ক্রেডিট, লিমিট আর খরচ: কোন টুলে কত ফ্রি, কখন টাকা লাগে","prompts":[{"context":"নিচের কমান্ড কপি করে, নিজের সংখ্যা বসিয়ে পাঠান","text":"লক্ষ্য: এই মাসে ২০টা রিল, ফ্রি সীমার মধ্যে থাকতে চাই\nটুল: Muse, Claude ফ্রি, Metricool ফ্রি, vidIQ ফ্রি\nবাকি: vidIQ ১১২ ক্রেডিট, Metricool-এ ১৪টা পোস্ট\nকাজ: কোন ধাপ কোন টুলে করলে খরচ সবচেয়ে কম, হিসাব করো\nদেখাও: ছোট টেবিল: কাজ, টুল, ক্রেডিট, বাকি\nসতর্কতা: পেইড কিছুর আগে দাম বলে আমার হ্যাঁ নেবে","title":"ধাপ ৫: মাসের প্ল্যান এক কমান্ডে (Claude)","id":179}]}]},{"id":"m13","label":"মডিউল ১৩","name":"রোজ নিজে চলা অটোমেশন","lessons":[{"key":"45","label":"প্র্যাকটিক্যাল পাঠ ৪৫","title":"পুরো স্টাইল একবার সেভ করুন, এজেন্ট প্রতিবার মানবে (Claude Skill + Muse মেমরি)","prompts":[{"context":"নিচের লেখাটা কপি করুন। [ ] এর ভেতরের লেখা মুছে নিজের পেজের তথ্য বসান। এটাই আপনার স্টাইল কিট।","text":"পেজ: [টাকার পাঠশালা]\nস্ক্রিপ্টের সুর: [বন্ধুর মতো সহজ বাংলা, ছোট লাইন]\nহুক নিয়ম: [প্রথম ২ সেকেন্ডে রেজাল্ট, তারপর দ্রুত ধাপ]\nক্যাপশন: [বাংলা হুক | English Title | পেজের নাম + ৪টা হ্যাশট্যাগ]\nথাম্বনেইল: [উপরে পেজের নাম, মাঝে ২ লাইনের বড় হেডলাইন, ১টা শব্দ লাল]\nরং: [হলুদ #FFD21F আর গাঢ় নীল #0E1230]\nফন্ট: [Hind Siliguri Bold]","title":"ধাপ ১: স্টাইল কিট লিখুন","id":190}]}]},{"id":"m14","label":"মডিউল ১৪","name":"ফাইনাল প্রজেক্ট","lessons":[{"key":"47","label":"প্র্যাকটিক্যাল পাঠ ৪৭ (ফাইনাল প্রজেক্ট)","title":"৭ দিনের ৭টা রিল: টপিক থেকে শিডিউল পর্যন্ত, শুরু থেকে শেষ","prompts":[{"context":"Claude-এ \"আমার পেজ\" প্রজেক্টের ভেতরে নতুন চ্যাট খুলুন। কপি করুন, [ ] জায়গায় নিজেরটা বসান","text":"লক্ষ্য: আগামী সপ্তাহের ৭টা রিলের প্ল্যান, প্রতিদিন ১টা, শনি থেকে শুক্র।\nপেজ: [পেজের নাম], দর্শক: [কারা দেখে]\nটপিক: আমার পেজের বিষয়ের মধ্যে, একই টপিক দুবার নয়। ১টা এই সপ্তাহের ট্রেন্ড থেকে, সোর্সসহ।\nহুক: প্রতিটায় প্রথম ২ সেকেন্ডে রেজাল্ট, ১ লাইনে।\nদৈর্ঘ্য: প্রতিটা রিল ৪৫ থেকে ৬০ সেকেন্ড।\nটেবিল: দিন | টপিক | হুক | থাম্বনেইলের বড় লেখা (৪ শব্দের মধ্যে)\nনিরাপত্তা: কিছু পোস্ট বা শিডিউল করবে না, শুধু প্ল্যান দাও।\nপুরো উত্তর বাংলায় দাও।","title":"ধাপ ১: সপ্তাহের প্ল্যান, এক কমান্ডে (পাঠ ১১, ১৩, ১৪) (১)","id":201}]}]}],"fixes":{"cats":[{"id":"login","name":"লগইন, অ্যাকাউন্ট আর কানেক্ট"},{"id":"image","name":"ছবি আর থাম্বনেইল"},{"id":"lang","name":"বাংলা লেখা আর ভাষা"},{"id":"script","name":"স্ক্রিপ্ট, টাইটেল আর হুক"},{"id":"answer","name":"এজেন্টের উত্তর ঠিক করা"}],"items":[{"p":"উত্তর ইংরেজিতে আসছে","c":"lang","fx":[{"f":"লিখুন: পুরো উত্তর বাংলায় দাও","from":["পাঠ ৪৯","পাঠ ৫২","পাঠ ১৮"]},{"f":"কমান্ডের শেষে লিখুন: পুরো উত্তর বাংলায় দাও","from":["পাঠ ৫১","পাঠ ৭","পাঠ ১১","পাঠ ১২","পাঠ ১৩","পাঠ ১৪","পাঠ ১৭","পাঠ ২২"]},{"f":"টেমপ্লেটের শেষে লিখুন: পুরো উত্তর বাংলায় দাও","from":["পাঠ ৯"]},{"f":"লিখুন: পুরো স্ক্রিপ্ট বাংলায় দাও","from":["পাঠ ১৫"]},{"f":"শেষে লিখুন: পুরো উত্তর বাংলায় দাও","from":["পাঠ ১৬","পাঠ ২১","পাঠ ২৮","পাঠ ৩২","পাঠ ৩৪","পাঠ ৩৯","পাঠ ৪১","বোনাস ৪","বোনাস ৫","বোনাস ৬","বোনাস ৭"]}]},{"p":"অনেকক্ষণ কিছু আসছে না","c":"answer","fx":[{"f":"লিখুন: কাজ কতদূর?","from":["পাঠ ৪৯"]}]},{"p":"থাম্বনেইলে বাংলা লেখা ভাঙা বা বানান ভুল","c":"image","fx":[{"f":"লিখুন: ছবি একই রাখো, শুধু বাংলা লেখাটা ঠিক করো। বিস্তারিত পাঠ ২১-এ","from":["পাঠ ৪৯","পাঠ ৫২"]}]},{"p":"স্ক্রিপ্ট খুব লম্বা","c":"script","fx":[{"f":"লিখুন: ৩০ সেকেন্ডে পড়া যায় এমন ছোট করো","from":["পাঠ ৫২"]},{"f":"কমান্ডে সময় লিখে দিন, যেমন 30 second","from":["পাঠ ৮"]}]},{"p":"ইমেইলে কোড আসেনি","c":"login","fx":[{"f":"Spam ফোল্ডার দেখুন, না পেলে Resend code চাপুন","from":["পাঠ ১"]},{"f":"Spam ফোল্ডার দেখুন","from":["পাঠ ২"]}]}]}});
+// home screen install: Android uses the browser prompt, iPhone and in-app browsers get short steps
+(function(){
+  var bar=document.getElementById('pwaBar'),go=document.getElementById('pwaGo'),x=document.getElementById('pwaX'),
+      sheet=document.getElementById('pwaSheet'),steps=document.getElementById('pwaSteps'),sub=document.getElementById('pwaSub'),
+      note=document.getElementById('pwaNote'),ok=document.getElementById('pwaOk'),gl=document.getElementById('pwaGate');
+  if(!bar||!sheet)return;
+  function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function standalone(){return (window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||navigator.standalone===true}
+  if(standalone()){st('pmf_pwa_on','1');return}
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
+  var inapp=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+  var samsung=/SamsungBrowser/i.test(ua);
+  var deferred=null;
+  function snoozed(){var t=+st('pmf_pwa_x')||0;return Date.now()-t<3*864e5}
+  function show(){if(standalone())return;if(gl)gl.hidden=false;if(!snoozed())bar.hidden=false}
+  if(ios||android)show();
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show()});
+  window.addEventListener('appinstalled',function(){deferred=null;bar.hidden=true;if(gl)gl.hidden=true;sheet.hidden=true;st('pmf_pwa_on','1')});
+  x.addEventListener('click',function(){st('pmf_pwa_x',String(Date.now()));bar.hidden=true});
+  function open(subT,list,noteT){sub.textContent=subT;steps.innerHTML=list.map(function(s){return '<li>'+s+'</li>'}).join('');
+    if(noteT){note.textContent=noteT;note.hidden=false}else note.hidden=true;sheet.hidden=false}
+  function close(){sheet.hidden=true}
+  ok.addEventListener('click',close);
+  sheet.addEventListener('click',function(e){if(e.target===sheet)close()});
+  function doInstall(){
+    if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted')bar.hidden=true},function(){});return}
+    if(ios&&inapp){
+      open('এই অ্যাপের ভেতরের ব্রাউজার থেকে রাখা যায় না। আগে Safari-তে খুলুন:',
+        ['উপরে বা নিচে <b>···</b> অথবা <b>↗</b> চিহ্নে চাপুন','<b>Open in Safari</b> (Safari-তে খুলুন) চাপুন','Safari-তে পেজ খুললে আবার <b>রাখুন</b> চাপুন']);
+    }else if(ios){
+      open('iPhone বা iPad-এ ৩টা ধাপ:',
+        ['স্ক্রিনের নিচে (iPad-এ উপরে) <b>শেয়ার বোতাম</b> চাপুন, যেটা একটা বাক্স থেকে উপরে তীর ↑','একটু নিচে নেমে <b>Add to Home Screen</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। না দেখলে <b>View More</b> বা <b>আরও</b> চাপুন','উপরে ডানে <b>Add</b> চাপুন'],
+        'হোম স্ক্রিনের আইকন থেকে খুললে অ্যাপের মতো পুরো স্ক্রিনে খুলবে।');
+    }else if(android&&inapp){
+      open('এই অ্যাপের ভেতরের ব্রাউজার থেকে রাখা যায় না। আগে Chrome-এ খুলুন:',
+        ['উপরে ডানে <b>⋮</b> (তিন ফোঁটা) চাপুন','<b>Open in Chrome</b> বা <b>ব্রাউজারে খুলুন</b> চাপুন','Chrome-এ পেজ খুললে আবার <b>রাখুন</b> চাপুন']);
+    }else if(samsung){
+      open('Samsung ব্রাউজারে ৩টা ধাপ:',
+        ['নিচে <b>☰</b> মেনু চাপুন','<b>Add page to</b> (পেজ যোগ করুন) চাপুন','<b>Home screen</b> (হোম স্ক্রিন) বেছে <b>Add</b> চাপুন']);
+    }else{
+      open('Chrome-এ ৩টা ধাপ:',
+        ['উপরে ডানে <b>⋮</b> (তিন ফোঁটা) চাপুন','<b>Add to Home screen</b> বা <b>Install app</b> (অ্যাপ ইনস্টল) চাপুন','<b>Install</b> বা <b>Add</b> চাপুন']);
+    }
+  }
+  go.addEventListener('click',doInstall);
+  if(gl)gl.addEventListener('click',doInstall);
+})();
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update&&r.update()}).catch(function(){})});
+  }
+})();
+</script>
+</body>
+</html>
